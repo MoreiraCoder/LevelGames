@@ -130,7 +130,7 @@ export default function App() {
     <div className="min-h-screen bg-[#101114] text-zinc-200">
       <div className="bg-[#17181d] border-b border-white/10 text-white text-center text-xs font-bold py-2 px-4">Loja conceito de portfólio · compra simulada, sem pagamento real</div>
       <header className="sticky top-3 z-50 mx-3 md:mx-6 rounded-2xl border border-white/10 bg-white/[0.04] shadow-lg shadow-black/30 backdrop-blur-xl">
-        <div className="max-w-[1400px] mx-auto px-5 py-2 flex items-center gap-5">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-2 flex items-center gap-2 sm:gap-5">
           <button onClick={() => setPaginaAjuda(false)} className="flex items-center gap-2 font-bold text-lg text-white">
             <span className="inline-block w-4 h-4 rotate-45 bg-emerald-400" />
             <span>Level<span className="text-emerald-400">Games</span></span>
@@ -139,8 +139,8 @@ export default function App() {
             <a href="#catalogo" className="hover:text-white">Catálogo</a>
             <button onClick={() => setPaginaAjuda(true)} className="hover:text-white uppercase">Ajuda / Suporte</button>
           </nav>
-          {usuario ? <button onClick={sair} className="ml-auto px-4 py-2 rounded bg-white/10 hover:bg-white/20 text-white text-sm font-bold">Olá, {usuario} · Sair</button> : <button onClick={() => setLoginAberto(true)} className="ml-auto px-4 py-2 rounded bg-white/10 hover:bg-white/20 text-white text-sm font-bold">Entrar</button>}
-          <button onClick={() => setCarrinhoAberto(true)} className="px-4 py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold">
+          {usuario ? <button onClick={sair} className="ml-auto px-3 sm:px-4 py-2 rounded bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold whitespace-nowrap">Olá, {usuario} · Sair</button> : <button onClick={() => setLoginAberto(true)} className="ml-auto px-3 sm:px-4 py-2 rounded bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold whitespace-nowrap">Entrar</button>}
+          <button onClick={() => setCarrinhoAberto(true)} className="px-3 sm:px-4 py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs sm:text-sm font-bold whitespace-nowrap">
             Carrinho ({carrinho.length})
           </button>
         </div>
@@ -169,14 +169,14 @@ export default function App() {
 <section className="relative overflow-hidden border-b border-white/10 bg-[#101114]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)", backgroundSize: "44px 44px" }}>
         <img src={destaque.capa} alt="" aria-hidden="true" className="absolute right-6 top-1/2 hidden md:block h-[92%] -translate-y-1/2 rounded-2xl object-contain opacity-95 shadow-2xl ring-1 ring-white/15" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#101114] via-[#101114]/75 to-transparent" />
-        <div className="relative max-w-[1400px] mx-auto px-6 py-10">
+        <div className="relative max-w-[1400px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
           <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">Destaques da LevelGames</p>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mt-3 max-w-2xl leading-tight">{destaque.nome}</h1>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mt-3 max-w-2xl leading-tight">{destaque.nome}</h1>
           <p className="text-zinc-300 mt-4 max-w-md">{destaque.estudio} em destaque. {jogos.length} itens no catálogo, busca rápida e carrinho funcionando.</p>
-          <button onClick={() => adicionarAoCarrinho(destaque)} className="mt-6 px-6 py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Adicionar ao carrinho · {formatarPreco(destaque.preco)}</button>
-          <div className="mt-8 flex items-center gap-3">
+          <button onClick={() => adicionarAoCarrinho(destaque)} className="mt-6 w-full sm:w-auto px-6 py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Adicionar ao carrinho · {formatarPreco(destaque.preco)}</button>
+          <div className="mt-8 flex items-center gap-2 sm:gap-3 overflow-x-auto pb-2">
             <button onClick={() => setDestaqueAtual((destaqueAtual - 1 + destaques.length) % destaques.length)} className="w-10 h-10 rounded-full bg-white/10 hover:bg-emerald-500 hover:text-zinc-950 text-white font-bold" aria-label="Destaque anterior">‹</button>
-            <div className="flex gap-3">{destaques.map((jogo, i) => (<button key={jogo.id} onClick={() => setDestaqueAtual(i)} className={`overflow-hidden rounded-lg ring-2 transition hover:-translate-y-1 ${i === destaqueAtual ? "ring-emerald-400" : "ring-white/10 opacity-60 hover:opacity-100"}`} aria-label={`Ver ${jogo.nome}`}><img src={jogo.capa} alt="" className="h-24 w-[68px] object-cover" /></button>))}</div>
+            <div className="flex gap-3">{destaques.map((jogo, i) => (<button key={jogo.id} onClick={() => setDestaqueAtual(i)} className={`overflow-hidden rounded-lg ring-2 transition hover:-translate-y-1 ${i === destaqueAtual ? "ring-emerald-400" : "ring-white/10 opacity-60 hover:opacity-100"}`} aria-label={`Ver ${jogo.nome}`}><img src={jogo.capa} alt="" className="h-20 w-[58px] sm:h-24 sm:w-[68px] object-cover" /></button>))}</div>
             <button onClick={() => setDestaqueAtual((destaqueAtual + 1) % destaques.length)} className="w-10 h-10 rounded-full bg-white/10 hover:bg-emerald-500 hover:text-zinc-950 text-white font-bold" aria-label="Próximo destaque">›</button>
           </div>
         </div>
@@ -324,7 +324,7 @@ export default function App() {
           <div className="mb-3 w-[320px] max-w-[calc(100vw-40px)] rounded-2xl border border-white/10 bg-[#14151a]/90 backdrop-blur-xl shadow-2xl overflow-hidden">
             <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between"><p className="font-bold text-white text-sm">Suporte LevelGames</p><button onClick={() => setChatAberto(false)} className="text-zinc-400 hover:text-white" aria-label="Fechar chat">✕</button></div>
             <div className="h-64 overflow-y-auto p-3 space-y-2">{mensagensChat.map((m, i) => (<p key={i} className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${m.de === "voce" ? "ml-auto bg-emerald-500 text-zinc-950" : "bg-white/10 text-zinc-200"}`}>{m.texto}</p>))}</div>
-            <div className="flex gap-2 p-3 border-t border-white/10"><input value={textoChat} onChange={(e) => setTextoChat(e.target.value)} onKeyDown={(e) => e.key === "Enter" && enviarChat()} placeholder="Escreve tua dúvida..." className="flex-1 px-3 py-2 rounded bg-[#101114] border border-white/10 text-white text-sm outline-none focus:border-emerald-400" /><button onClick={enviarChat} className="px-4 py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold">Enviar</button></div>
+            <div className="flex gap-2 p-3 border-t border-white/10"><input value={textoChat} onChange={(e) => setTextoChat(e.target.value)} onKeyDown={(e) => e.key === "Enter" && enviarChat()} placeholder="Escreve tua dúvida..." className="flex-1 px-3 py-2 rounded bg-[#101114] border border-white/10 text-white text-sm outline-none focus:border-emerald-400" /><button onClick={enviarChat} className="px-3 sm:px-4 py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs sm:text-sm font-bold whitespace-nowrap">Enviar</button></div>
           </div>
         )}
         <button onClick={() => setChatAberto(!chatAberto)} className="ml-auto block px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold shadow-lg shadow-black/40">Suporte</button>
