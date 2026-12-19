@@ -1,266 +1,49 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const jogos = [
-  {
-    id: 1,
-    nome: "EA Sports FC 24",
-    estudio: "EA",
-    preco: 119.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/2195250/library_600x900.jpg",
-  },
-  {
-    id: 2,
-    nome: "Need for Speed Unbound",
-    estudio: "EA",
-    preco: 99.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1846380/library_600x900.jpg",
-  },
-  {
-    id: 3,
-    nome: "Battlefield 2042",
-    estudio: "EA",
-    preco: 149.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1517290/library_600x900.jpg",
-  },
-  {
-    id: 4,
-    nome: "Star Wars Jedi: Survivor",
-    estudio: "EA",
-    preco: 199.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1774580/library_600x900.jpg",
-  },
-  {
-    id: 5,
-    nome: "Dead Space Remake",
-    estudio: "EA",
-    preco: 199.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1693980/library_600x900.jpg",
-  },
-  {
-    id: 6,
-    nome: "It Takes Two",
-    estudio: "EA",
-    preco: 99.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1426210/library_600x900.jpg",
-  },
-  {
-    id: 7,
-    nome: "The Sims 4",
-    estudio: "EA",
-    preco: 0,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1222670/library_600x900.jpg",
-  },
-  {
-    id: 8,
-    nome: "Apex Legends",
-    estudio: "EA",
-    preco: 0,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1172470/library_600x900.jpg",
-  },
-  {
-    id: 9,
-    nome: "Assassin's Creed Mirage",
-    estudio: "Ubisoft",
-    preco: 149.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/3035570/library_600x900.jpg",
-  },
-  {
-    id: 10,
-    nome: "Far Cry 6",
-    estudio: "Ubisoft",
-    preco: 119.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/2369390/library_600x900.jpg",
-  },
-  {
-    id: 11,
-    nome: "Rainbow Six Siege",
-    estudio: "Ubisoft",
-    preco: 59.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/359550/library_600x900.jpg",
-  },
-  {
-    id: 12,
-    nome: "The Crew Motorfest",
-    estudio: "Ubisoft",
-    preco: 199.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/2698940/library_600x900.jpg",
-  },
-  {
-    id: 13,
-    nome: "Avatar: Frontiers of Pandora",
-    estudio: "Ubisoft",
-    preco: 249.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/2840770/library_600x900.jpg",
-  },
-  {
-    id: 14,
-    nome: "Watch Dogs: Legion",
-    estudio: "Ubisoft",
-    preco: 119.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/2239550/library_600x900.jpg",
-  },
-  {
-    id: 15,
-    nome: "Grand Theft Auto V",
-    estudio: "Rockstar Games",
-    preco: 99.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/271590/library_600x900.jpg",
-  },
-  {
-    id: 16,
-    nome: "Red Dead Redemption 2",
-    estudio: "Rockstar Games",
-    preco: 149.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1174180/library_600x900.jpg",
-  },
-  {
-    id: 17,
-    nome: "GTA: The Trilogy",
-    estudio: "Rockstar Games",
-    preco: 199.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1546970/library_600x900.jpg",
-  },
-  {
-    id: 18,
-    nome: "Max Payne 3",
-    estudio: "Rockstar Games",
-    preco: 59.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/204100/library_600x900.jpg",
-  },
-  {
-    id: 19,
-    nome: "Resident Evil 4 Remake",
-    estudio: "Capcom",
-    preco: 199.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
-  },
-  {
-    id: 20,
-    nome: "Street Fighter 6",
-    estudio: "Capcom",
-    preco: 199.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1364780/library_600x900.jpg",
-  },
-  {
-    id: 21,
-    nome: "Monster Hunter: World",
-    estudio: "Capcom",
-    preco: 99.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/582010/library_600x900.jpg",
-  },
-  {
-    id: 22,
-    nome: "Devil May Cry 5",
-    estudio: "Capcom",
-    preco: 99.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/601150/library_600x900.jpg",
-  },
-  {
-    id: 23,
-    nome: "God of War Ragnarök",
-    estudio: "PlayStation Studios",
-    preco: 249.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/2322010/library_600x900.jpg",
-  },
-  {
-    id: 24,
-    nome: "Marvel's Spider-Man Remastered",
-    estudio: "PlayStation Studios",
-    preco: 199.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1817070/library_600x900.jpg",
-  },
-  {
-    id: 25,
-    nome: "The Last of Us Part I",
-    estudio: "PlayStation Studios",
-    preco: 249.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1888930/library_600x900.jpg",
-  },
-  {
-    id: 26,
-    nome: "Helldivers 2",
-    estudio: "PlayStation Studios",
-    preco: 199.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/553850/library_600x900.jpg",
-  },
-  {
-    id: 27,
-    nome: "Starfield",
-    estudio: "Xbox / Bethesda",
-    preco: 299.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1716740/library_600x900.jpg",
-  },
-  {
-    id: 28,
-    nome: "Forza Horizon 5",
-    estudio: "Xbox / Bethesda",
-    preco: 249.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1551360/library_600x900.jpg",
-  },
-  {
-    id: 29,
-    nome: "Halo Infinite",
-    estudio: "Xbox / Bethesda",
-    preco: 0,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1240440/library_600x900.jpg",
-  },
-  {
-    id: 30,
-    nome: "Sea of Thieves",
-    estudio: "Xbox / Bethesda",
-    preco: 99.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1172620/library_600x900.jpg",
-  },
-  {
-    id: 31,
-    nome: "Elden Ring",
-    estudio: "Bandai Namco",
-    preco: 229.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1245620/library_600x900.jpg",
-  },
-  {
-    id: 32,
-    nome: "Tekken 8",
-    estudio: "Bandai Namco",
-    preco: 249.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1778820/library_600x900.jpg",
-  },
-  {
-    id: 33,
-    nome: "Armored Core VI",
-    estudio: "Bandai Namco",
-    preco: 249.9,
-    capa: "https://cdn.akamai.steamstatic.com/steam/apps/1888160/library_600x900.jpg",
-  },
-  {
-    id: 34,
-    nome: "Steam Gift Card R$ 50",
-    estudio: "Gift Cards",
-    preco: 50,
-    capa: "",
-  },
-  {
-    id: 35,
-    nome: "PlayStation Store Card R$ 100",
-    estudio: "Gift Cards",
-    preco: 100,
-    capa: "",
-  },
-  {
-    id: 36,
-    nome: "Xbox Game Pass Ultimate",
-    estudio: "Gift Cards",
-    preco: 49.9,
-    capa: "",
-  },
-  {
-    id: 37,
-    nome: "Roblox Gift Card",
-    estudio: "Gift Cards",
-    preco: 30,
-    capa: "",
-  },
+  { id: 1, nome: "EA Sports FC 24", estudio: "EA", preco: 119.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/2195250/library_600x900.jpg" },
+  { id: 2, nome: "Need for Speed Unbound", estudio: "EA", preco: 99.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1846380/library_600x900.jpg" },
+  { id: 3, nome: "Battlefield 2042", estudio: "EA", preco: 149.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1517290/library_600x900.jpg" },
+  { id: 4, nome: "Star Wars Jedi: Survivor", estudio: "EA", preco: 199.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1774580/library_600x900.jpg" },
+  { id: 5, nome: "Dead Space Remake", estudio: "EA", preco: 199.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1693980/library_600x900.jpg" },
+  { id: 6, nome: "It Takes Two", estudio: "EA", preco: 99.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1426210/library_600x900.jpg" },
+  { id: 7, nome: "The Sims 4", estudio: "EA", preco: 0, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1222670/library_600x900.jpg" },
+  { id: 8, nome: "Apex Legends", estudio: "EA", preco: 0, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1172470/library_600x900.jpg" },
+  { id: 9, nome: "Assassin's Creed Mirage", estudio: "Ubisoft", preco: 149.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/3035570/library_600x900.jpg" },
+  { id: 10, nome: "Far Cry 6", estudio: "Ubisoft", preco: 119.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/2369390/library_600x900.jpg" },
+  { id: 11, nome: "Rainbow Six Siege", estudio: "Ubisoft", preco: 59.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/359550/library_600x900.jpg" },
+  { id: 12, nome: "The Crew Motorfest", estudio: "Ubisoft", preco: 199.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/2698940/library_600x900.jpg" },
+  { id: 13, nome: "Avatar: Frontiers of Pandora", estudio: "Ubisoft", preco: 249.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/2840770/library_600x900.jpg" },
+  { id: 14, nome: "Watch Dogs: Legion", estudio: "Ubisoft", preco: 119.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/2239550/library_600x900.jpg" },
+  { id: 15, nome: "Grand Theft Auto V", estudio: "Rockstar Games", preco: 99.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/271590/library_600x900.jpg" },
+  { id: 16, nome: "Red Dead Redemption 2", estudio: "Rockstar Games", preco: 149.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1174180/library_600x900.jpg" },
+  { id: 17, nome: "GTA: The Trilogy", estudio: "Rockstar Games", preco: 199.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1546970/library_600x900.jpg" },
+  { id: 18, nome: "Max Payne 3", estudio: "Rockstar Games", preco: 59.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/204100/library_600x900.jpg" },
+  { id: 19, nome: "Resident Evil 4 Remake", estudio: "Capcom", preco: 199.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/2050650/library_600x900.jpg" },
+  { id: 20, nome: "Street Fighter 6", estudio: "Capcom", preco: 199.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1364780/library_600x900.jpg" },
+  { id: 21, nome: "Monster Hunter: World", estudio: "Capcom", preco: 99.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/582010/library_600x900.jpg" },
+  { id: 22, nome: "Devil May Cry 5", estudio: "Capcom", preco: 99.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/601150/library_600x900.jpg" },
+  { id: 23, nome: "God of War Ragnarök", estudio: "PlayStation Studios", preco: 249.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/2322010/library_600x900.jpg" },
+  { id: 24, nome: "Marvel's Spider-Man Remastered", estudio: "PlayStation Studios", preco: 199.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1817070/library_600x900.jpg" },
+  { id: 25, nome: "The Last of Us Part I", estudio: "PlayStation Studios", preco: 249.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1888930/library_600x900.jpg" },
+  { id: 26, nome: "Helldivers 2", estudio: "PlayStation Studios", preco: 199.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/553850/library_600x900.jpg" },
+  { id: 27, nome: "Starfield", estudio: "Xbox / Bethesda", preco: 299.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1716740/library_600x900.jpg" },
+  { id: 28, nome: "Forza Horizon 5", estudio: "Xbox / Bethesda", preco: 249.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1551360/library_600x900.jpg" },
+  { id: 29, nome: "Halo Infinite", estudio: "Xbox / Bethesda", preco: 0, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1240440/library_600x900.jpg" },
+  { id: 30, nome: "Sea of Thieves", estudio: "Xbox / Bethesda", preco: 99.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1172620/library_600x900.jpg" },
+  { id: 31, nome: "Elden Ring", estudio: "Bandai Namco", preco: 229.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1245620/library_600x900.jpg" },
+  { id: 32, nome: "Tekken 8", estudio: "Bandai Namco", preco: 249.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1778820/library_600x900.jpg" },
+  { id: 33, nome: "Armored Core VI", estudio: "Bandai Namco", preco: 249.9, capa: "https://cdn.akamai.steamstatic.com/steam/apps/1888160/library_600x900.jpg" },
+  { id: 34, nome: "Steam Gift Card R$ 50", estudio: "Gift Cards", preco: 50, capa: "/Steam Gift Card modelo oficial.png" },
+  { id: 35, nome: "PlayStation Store Card R$ 100", estudio: "Gift Cards", preco: 100, capa: "/PlayStation Store Card modelo oficial.png" },
+  { id: 36, nome: "Xbox Game Pass Ultimate", estudio: "Gift Cards", preco: 49.9, capa: "/Xbox Game Pass modelo oficial.png" },
+  { id: 37, nome: "Roblox Gift Card", estudio: "Gift Cards", preco: 30, capa: "/Roblox Gift Card modelo oficial.png" },
+  { id: 38, nome: "Netflix Gift Card", estudio: "Gift Cards", preco: 50, capa: "/Netflix Gift Card modelo oficial.png" },
+  { id: 39, nome: "Apple Gift Card", estudio: "Gift Cards", preco: 100, capa: "/Apple Gift Card modelo oficial.png" },
+  { id: 40, nome: "Spotify Gift Card", estudio: "Gift Cards", preco: 50, capa: "/Spotify Gift Card modelo oficial.png" },
 ];
+
+const ofertasReserva = [{"dealID": "hKHWcOEZrD4DLe0gVt%2Bqh0q6I8HuZXAyZJ9KXVCUOBE%3D", "title": "Waltz and Jam", "steamAppID": "2686570", "salePrice": "24.10", "savings": "43.927408", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2686570/7314e7b13896ad8a13478dbb78ba5a7bb499da92/capsule_231x87.jpg?t=1796709170"}, {"dealID": "yBxLOJwsFYqBjKTd8RTl4Fkk43Hbe4%2FczotUNaRuSn8%3D", "title": "Hoodies Squad: Alcoholypse", "steamAppID": "2845310", "salePrice": "12.56", "savings": "66.929963", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2845310/2228c01cafe66238bcb4b6e2a0a138bec966eb71/capsule_231x87.jpg?t=1797433138"}, {"dealID": "FSU%2FQCeRl9oHGssyhSon5TD8FnLNOvL86BLM6LpLN00%3D", "title": "The Serena Villa Files", "steamAppID": "4893850", "salePrice": "14.48", "savings": "53.260168", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4893850/ac448f7b8542b28815d724203ecf498873e07024/capsule_231x87_alt_assets_0.jpg?t=1797554508"}, {"dealID": "TWtp9Qcp5CDEu0qsteGxrM0WpdAifR%2FsOMtW0yURvjo%3D", "title": "Gray Zone Warfare", "steamAppID": "2479810", "salePrice": "25.99", "savings": "35.008752", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708"}, {"dealID": "Uk9pH81%2BgPUwbkh9YzwMnYLT%2B%2FEaktqN8AgwMr6Y2wQ%3D", "title": "Disco Elysium - The Final Cut", "steamAppID": "632470", "salePrice": "3.99", "savings": "90.022506", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/632470/e2afca9fe9b3e70e0da58b3006c893f6d07d10d6/capsule_231x87.jpg?t=1780913406"}, {"dealID": "vTZ81A14wUS99zrsTQ2UVPE%2BbPMgndYC%2BNJbOgQZ7Fs%3D", "title": "Divinity: Original Sin - Enhanced Edition", "steamAppID": "373420", "salePrice": "3.99", "savings": "90.022506", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/373420/capsule_231x87.jpg?t=1765505119"}, {"dealID": "FhBKK4XJ0dmqH9xN1YideiIrjTWPk6dXxgGVFlJzO7s%3D", "title": "Battlefield 3", "steamAppID": "1238820", "salePrice": "1.99", "savings": "95.023756", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1238820/capsule_231x87.jpg?t=1777326004"}, {"dealID": "G%2BXAA0GGjaN4wXzRSpEpKtspbGp%2Bz3TJoNnhJI72Bug%3D", "title": "Half-Life", "steamAppID": "70", "salePrice": "1.99", "savings": "80.080080", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/70/25bee0c9572a4f0dc4de6c773c54d067a4204760/capsule_231x87.jpg?t=1745368462"}, {"dealID": "SCFDbQ%2Few8Sdwb3b5be2y8x%2F%2FB6v3msLIA4YknqJtwU%3D", "title": "Against the Storm", "steamAppID": "1336490", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1336490/5fb8a36f5913c8c179d1344d205d3319dc08e9d2/capsule_231x87.jpg?t=1797516394"}, {"dealID": "ICV0L0NmwniVHpc4NjfQsDO5gRILOIkqPz05jfxFtCM%3D", "title": "Battlefield 1", "steamAppID": "1238840", "salePrice": "1.99", "savings": "95.023756", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1238840/capsule_231x87.jpg?t=1777324289"}, {"dealID": "XeLBHQ9Wd0BtRYlHcC8Xd%2BzS%2BHHVBjBmhfOFhX3K1U0%3D", "title": "Rhell: Warped Worlds and Troubled Times", "steamAppID": "3247030", "salePrice": "7.36", "savings": "78.959405", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3247030/da352b07c9b7aea8574e0b29a2e7099c6e48dadf/capsule_231x87.jpg?t=1784904176"}, {"dealID": "HhzMJAgQYGZ%2B%2BFPpBG%2BRFcuUQZJO3KXvlnyYYGwGUfU%3D", "title": "Deus Ex: Human Revolution - Director's Cut", "steamAppID": "238010", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/238010/capsule_231x87.jpg?t=1779722099"}, {"dealID": "Vz5eZMF1sKvs02I4cuEgrGnmM1r%2BkWHig0YMa0lJ0vM%3D", "title": "Half-Life 2", "steamAppID": "220", "salePrice": "1.99", "savings": "80.080080", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/220/951c6aca52bf32d7c95e9f8b3c04fa95e9a735ea/capsule_231x87.jpg?t=1745368545"}, {"dealID": "o35o2DS12hd%2BlYrHgmxPiMry13keOtIO83Cziy6I2l8%3D", "title": "Metro 2033 Redux", "steamAppID": "286690", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/286690/capsule_231x87.jpg?t=1792681167"}, {"dealID": "SGRhfWxOc7YoCvRw4DGIk%2F5CkMJePGm9uhnbY8lh7rg%3D", "title": "Sid Meier's Civilization V", "steamAppID": "8930", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8930/5dd4fc8fbc4178db8666e79b22df07858b645e46/capsule_231x87.jpg?t=1797629701"}, {"dealID": "rwQ2JCEr5NOySyBsAj6fyPuZg4qMlh9w67U%2BmM6b2VE%3D", "title": "Portal 2", "steamAppID": "620", "salePrice": "1.99", "savings": "80.080080", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/620/bd23943dcd0280aa2cdc066e2f86d2185cfd4cce/capsule_231x87.jpg?t=1790187113"}, {"dealID": "y9vH5Xf2O3lmQzX8IprLnYJ8PT7C2MafD4gPIMz7y%2Fs%3D", "title": "Borderlands 2", "steamAppID": "49520", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/49520/capsule_231x87.jpg?t=1795638461"}, {"dealID": "z7QIDb1gN5GCKZ%2FoJN88DNqeGqnf7r1J4XQ0tT6q1zY%3D", "title": "Cruelty Squad", "steamAppID": "1388770", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1388770/capsule_231x87.jpg?t=1740330233"}, {"dealID": "Fs%2BQgmFZf9VVUIOJkAyGLakgSUq%2BFTHMuSGkS6qrs34%3D", "title": "Super Meat Boy", "steamAppID": "40800", "salePrice": "1.19", "savings": "92.061374", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/40800/capsule_231x87.jpg?t=1700669950"}, {"dealID": "X9XEB%2Fw3H%2BmI80UYR458fzGB9zWEHde%2Bz2e8vPvNWl4%3D", "title": "LIMBO", "steamAppID": "48000", "salePrice": "1.24", "savings": "90.072058", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48000/capsule_231x87.jpg?t=1761819450"}, {"dealID": "9LFlfPPXEpdvcFz68YG4VUutBRsMNuc2at1lcODyQYk%3D", "title": "Hitman 2: Silent Assassin", "steamAppID": "6850", "salePrice": "0.89", "savings": "90.100111", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/6850/capsule_231x87.jpg?t=1732293077"}, {"dealID": "fwNwzWaH9FmEtHMgvo6sAC3Rh%2BYLdvHR2LPBx21jh9U%3D", "title": "Unity of Command II", "steamAppID": "809230", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/809230/capsule_231x87.jpg?t=1793164720"}, {"dealID": "O7Yl3vwvEd6Ol0inPOrUwMbigxJLR0xB%2BnoCjQcTCP8%3D", "title": "Battlefield V", "steamAppID": "1238810", "salePrice": "2.49", "savings": "95.019004", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1238810/capsule_231x87.jpg?t=1772707365"}, {"dealID": "MNeCPwsOA2Ep3wim%2FLwY4C0rcPZGEkwjwOSlzBwXs8c%3D", "title": "INSIDE", "steamAppID": "304430", "salePrice": "2.49", "savings": "90.036014", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/304430/capsule_231x87.jpg?t=1793958852"}, {"dealID": "khSrhkgpaxgOWWEYV9MdKid%2FcDzIGa0zHzvh5j73lLo%3D", "title": "Sid Meier's Civilization IV", "steamAppID": "3900", "salePrice": "3.99", "savings": "80.040020", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3900/capsule_231x87.jpg?t=1724341287"}, {"dealID": "87xV5nWWYreL5zsHRwL8OARvLSv%2BtjQKkqK9z04jzsc%3D", "title": "Wolfenstein II: The New Colossus", "steamAppID": "612880", "salePrice": "4.79", "savings": "92.015336", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/612880/capsule_231x87.jpg?t=1750784115"}, {"dealID": "QynqV9Jil2aK5kn3aCSGIGetSgD8Qzx3RcC1kfC9Rvo%3D", "title": "Lacuna  A Sci-Fi Noir Adventure", "steamAppID": "1364100", "salePrice": "1.59", "savings": "90.056285", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1364100/2f141b70398ce62fb98c1d849a56a05267f917a7/capsule_231x87.jpg?t=1795971293"}, {"dealID": "jorrBw%2B6tBsGXOvIN8XZmHUu3u3GwkMbrIugL3Qo4rE%3D", "title": "Battlefield 4", "steamAppID": "1238860", "salePrice": "1.99", "savings": "95.023756", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1238860/capsule_231x87.jpg?t=1777391884"}, {"dealID": "5xRuVIgFiH0TW2PTPJPlTN4NYMjAt4bg3p1CvKMMJv8%3D", "title": "Sid Meiers Civilization VI", "steamAppID": "289070", "salePrice": "5.99", "savings": "90.015003", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/289070/5462edd1f4d1dcdefd4be3592c74608dfa84ef9e/capsule_231x87.jpg?t=1797456354"}, {"dealID": "1WnSkUl4HVy1GxtpZRKBJ5QaMwxwg%2Fyof1cdmMwAGbE%3D", "title": "Valfaris", "steamAppID": "600130", "salePrice": "2.49", "savings": "90.036014", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/600130/capsule_231x87.jpg?t=1738686818"}, {"dealID": "j2lexFQ%2Fx%2FOeqECYZgxWgBxj7YX3hcQs0N3Y8mn8kHk%3D", "title": "Shadow Tactics: Blades of the Shogun", "steamAppID": "418240", "salePrice": "3.99", "savings": "90.022506", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418240/capsule_231x87.jpg?t=1789475696"}, {"dealID": "JLFqGNvtew3enSlgxRtAZBJ3GeU4Rd0XYhGePiQcaI8%3D", "title": "Rise of the Tomb Raider", "steamAppID": "391220", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/391220/d811b86e2960ea42903774f4ec447d79494e8ef4/capsule_231x87_alt_assets_0.jpg?t=1792675385"}, {"dealID": "jMk%2BhjGpIo9Go5VfAYi1PHYlp%2FFpcax2ABPgj4Gj%2FPo%3D", "title": "Company of Heroes", "steamAppID": "4560", "salePrice": "2.99", "savings": "80.053369", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/228200/capsule_231x87.jpg?t=1777996337"}, {"dealID": "79CFBAHVgXha%2FtaddqiaHhxlXvoGRcROj%2BVhgH1E%2FoI%3D", "title": "Rogue Legacy", "steamAppID": "241600", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/241600/capsule_231x87.jpg?t=1743078622"}, {"dealID": "yiJ%2B%2BQm1oghJrTjJJ7BUKdpTlOrbBKCkOYw67UHarPE%3D", "title": "Frostpunk", "steamAppID": "323190", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/323190/45bfdc7f6b60b2acab44cc96c488f938219c42fd/capsule_231x87.jpg?t=1796730944"}, {"dealID": "4Qck4RHBfza55qmx04vbr3QeQKr8Jc322pFaUbKOQpg%3D", "title": "SteamWorld Dig 2", "steamAppID": "571310", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/571310/capsule_231x87.jpg?t=1726132098"}, {"dealID": "9aJ9UjjMnXoHtJv0mJo4jE2nw8YSK%2BaievwDOenqlyE%3D", "title": "Full Metal Furies", "steamAppID": "416600", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/416600/capsule_231x87.jpg?t=1689347261"}, {"dealID": "NzJzHgicjW1oluhWnkaHFCrkXSCErxxb2C6nWU2drY8%3D", "title": "Dead Space", "steamAppID": "1693980", "salePrice": "5.99", "savings": "90.015003", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1693980/capsule_231x87.jpg?t=1777396576"}, {"dealID": "62Y2vslNvn%2BKj%2FejEBecYUGDnRpTIFvf63%2B7W102%2BqY%3D", "title": "Citizen Sleeper 2: Starward Vector", "steamAppID": "2442460", "salePrice": "2.49", "savings": "90.036014", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2442460/fcb39295b23d3766f019c9a08c81ae175f4db98b/capsule_231x87.jpg?t=1797545823"}, {"dealID": "1w0Q%2BGPAAgMe8QP8lFX5TGO8kH%2FQ%2BF5Qmb5K0MYoE%2FU%3D", "title": "The Next Penelope", "steamAppID": "332250", "salePrice": "1.29", "savings": "90.069284", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/332250/capsule_231x87.jpg?t=1781884634"}, {"dealID": "dJu%2F9ZZqaUj7w3LKkdORdn3qBkI9KiMDeXn%2FNKnXScg%3D", "title": "Prison Architect", "steamAppID": "233450", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/233450/capsule_231x87.jpg?t=1759221867"}, {"dealID": "z4El8C19yCEHrk1%2ByEedebThQVbblI7H0Z%2BAmxgZiS8%3D", "title": "Just Cause 2", "steamAppID": "8190", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8190/e90146c1858e5d8ebd2aa1abdcc8e2895c1d2b19/capsule_231x87.jpg?t=1796387795"}, {"dealID": "3Z4THVFnoVlZCAuD20HvK0GVRSsN0lYUx2brrp%2FgHu0%3D", "title": "Injustice 2", "steamAppID": "627270", "salePrice": "4.99", "savings": "90.018004", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/627270/capsule_231x87.jpg?t=1793829728"}, {"dealID": "lMtY0R6kMmi9fptR%2BpxqdNSfQrawvkrTjt04NcwU6uo%3D", "title": "Danganronpa: Trigger Happy Havoc", "steamAppID": "413410", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413410/capsule_231x87.jpg?t=1781085607"}, {"dealID": "umAVlazAaIgYhqxY%2B0tBKm44vUIPSHQC7CNgZcuvUXo%3D", "title": "Wingspan", "steamAppID": "1054490", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1054490/573ceea5fe51726012c42da425d3e120917be51a/capsule_231x87.jpg?t=1793267658"}, {"dealID": "y3FMzZnEmRe2zOrsfxcD3uHBpntwe%2BE64Ug0enLeGlU%3D", "title": "Mass Effect Legendary Edition", "steamAppID": "1328670", "salePrice": "5.99", "savings": "90.015003", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1328670/capsule_231x87.jpg?t=1777395134"}, {"dealID": "z933V0e72mT%2BSu66Mql25DCUsCqnlmsnJLFole9koG0%3D", "title": "Total War: WARHAMMER III", "steamAppID": "1142710", "salePrice": "5.99", "savings": "90.015003", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1142710/capsule_231x87.jpg?t=1795791045"}, {"dealID": "JCiMdI4Li1YHrmY7%2Fc0m7W4iOBCnBb7GTqSaTEoymeI%3D", "title": "Mirror's Edge Catalyst", "steamAppID": "1233570", "salePrice": "0.99", "savings": "95.047524", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1233570/capsule_231x87.jpg?t=1777486496"}, {"dealID": "hBzFkwXV5CCVfkjbLZexRx1fhOrxUk1Idvnte3OGtao%3D", "title": "Mortal Kombat 11 Ultimate", "steamAppID": "518699", "salePrice": "8.99", "savings": "85.014169", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/518699/capsule_231x87.jpg?t=1780429573"}, {"dealID": "euqnWBWrNuYJRZcmBvRsrfFRGIoPWUgNODLCgSA%2BDTY%3D", "title": "The Witcher 3: Wild Hunt  Remastered", "steamAppID": "292030", "salePrice": "19.99", "savings": "60.012002", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/18d06e8c33631b92a9727ac73cce3f4d81168ce8/capsule_231x87.jpg?t=1797005586"}, {"dealID": "xNnM2EBxJHwUuUHr7FdQxUGDVw7QGPGY1GX3ttyNrhg%3D", "title": "Alan Wake", "steamAppID": "108710", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/108710/a0e04fbe5de4b8116dbf8102354fcf4db5503fe1/capsule_231x87.jpg?t=1769717716"}, {"dealID": "C75l48M%2FPQAXVl21%2FXFDKYJrhNi4uRyhwWKmdHbTHlw%3D", "title": "Beyond: Two Souls", "steamAppID": "960990", "salePrice": "0.99", "savings": "95.047524", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/960990/capsule_231x87.jpg?t=1667468566"}, {"dealID": "8JWQ51DVapSJnGVviMI0Hgu4YFqxme2sBdLD3vh6dZw%3D", "title": "The Witcher 2: Assassins of Kings Enhanced Edition", "steamAppID": "20920", "salePrice": "2.99", "savings": "85.042521", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/20920/capsule_231x87.jpg?t=1761657279"}, {"dealID": "gJ60np9%2FzPD6n03wLQcUNEplVIDm%2B1%2B4ndLniZZ8PqQ%3D", "title": "FINAL FANTASY VII REBIRTH", "steamAppID": "2909400", "salePrice": "7.49", "savings": "85.017003", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2909400/61fda2e598f865ba6e985830661b98f3167e4ccc/capsule_231x87.jpg?t=1793774936"}, {"dealID": "Hli8KbDatTjYjj%2BjpnfUuVKjxPwQPmblW1llCXyMMmU%3D", "title": "Dungeon Siege", "steamAppID": "39190", "salePrice": "0.97", "savings": "86.123033", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/39190/capsule_231x87.jpg?t=1784217836"}, {"dealID": "JmTGuQGecpYUOTJZ31%2BNfpwhNu6rZ9%2B3VLR4wdITXNQ%3D", "title": "Chorus", "steamAppID": "1153640", "salePrice": "1.24", "savings": "95.038015", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1153640/capsule_231x87.jpg?t=1730478689"}, {"dealID": "feQSLZIzxKb6QDHbvEx8M35I%2BUwY5gZLIxaBgqHaC6s%3D", "title": "Control Ultimate Edition", "steamAppID": "870780", "salePrice": "3.99", "savings": "90.022506", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/870780/40054b94c2e8734ad9e76787534af5ba1b034a53/capsule_231x87.jpg?t=1781607969"}, {"dealID": "2UqLyfZAFXpy7n5Uf9v2xwgCFKdnEQqVLvt6%2FkOSuYg%3D", "title": "Hitman: Blood Money", "steamAppID": "6860", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/6860/capsule_231x87.jpg?t=1732283123"}, {"dealID": "3FFfnBUmi2PARfcIDAWMtXQ4YusXHZ0OB7CV04d4wgc%3D", "title": "Creepy Castle", "steamAppID": "450440", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/450440/capsule_231x87.jpg?t=1591746220"}, {"dealID": "%2BvURJX%2FPIgxP3pVDtO5AtytvWi9HKRVwZqUrjlL00IQ%3D", "title": "Grim Dawn", "steamAppID": "219990", "salePrice": "2.49", "savings": "90.036014", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/219990/capsule_231x87.jpg?t=1791567021"}, {"dealID": "ryaV37fbWkAIG6ZLy%2FtViuEGOIShgUVV7kpgbYlDqQk%3D", "title": "Tomb Raider: Anniversary", "steamAppID": "8000", "salePrice": "0.98", "savings": "89.098999", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8000/capsule_231x87.jpg?t=1729009457"}, {"dealID": "alMC3itQy90ynrFu1qRyDNFF%2BCPRYvYFhcNB6ksNmCk%3D", "title": "Marvels Midnight Suns", "steamAppID": "368260", "salePrice": "5.99", "savings": "90.015003", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/368260/22ceb95668e63bebc3ea4a9970e0b40cfe375b0c/capsule_231x87.jpg?t=1797544383"}, {"dealID": "Ppi1hduzzSTTcVfyap53KkMwyHbwS8In80ZKCDLt3I4%3D", "title": "Deus Ex: Mankind Divided", "steamAppID": "337000", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/337000/96fc2a82c1820c77aae26304c62388841c2a93be/capsule_231x87.jpg?t=1780670420"}, {"dealID": "HsyqqdVQFZgDe0bGRcDWUhNJnxsI1suKLHF%2BB4SQd8c%3D", "title": "Two Point Hospital", "steamAppID": "535930", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/535930/capsule_231x87.jpg?t=1763648286"}, {"dealID": "lISJD%2FDA%2BCxubCTgvx2aNJzYCwuaXhpB6LLMXrTxonc%3D", "title": "Dangerous Waters", "steamAppID": "1600", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1600/capsule_231x87.jpg?t=1759951459"}, {"dealID": "iDT6jPYn7qH4gC%2FYq%2BLd8m5YqFiSnGBoN0o3uELzVnA%3D", "title": "Joe Danger 2: The Movie", "steamAppID": "242110", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/242110/capsule_231x87.jpg?t=1727078711"}, {"dealID": "H6LS75uTM2ClJYn4D9uBlJu%2BsFbPES9h%2FA24CCfX76Y%3D", "title": "Obliteracers", "steamAppID": "368740", "salePrice": "1.04", "savings": "93.062041", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/368740/capsule_231x87.jpg?t=1788522057"}, {"dealID": "tSRiHWS8RCjNcPWXkRlUZahSBRt3Nmwhmyek9MRPV7M%3D", "title": "Heavy Rain", "steamAppID": "960910", "salePrice": "0.99", "savings": "95.047524", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/960910/capsule_231x87.jpg?t=1675271942"}, {"dealID": "ejS0hPLtQn1kbWmytSo%2FB4BawkDY1aR2RNlGv%2F0s%2Bxs%3D", "title": "Ancestors Legacy", "steamAppID": "620590", "salePrice": "4.64", "savings": "91.994479", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/620590/capsule_231x87.jpg?t=1787601550"}, {"dealID": "pP%2B23z60Cke6YjWGt3Ff3iYgb2a8uH4xgabCi3RdTUQ%3D", "title": "BADLAND: Game of the Year Edition", "steamAppID": "269670", "salePrice": "0.95", "savings": "92.076731", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/269670/capsule_231x87.jpg?t=1569395419"}, {"dealID": "KQg9Qq%2BJ5%2BC2QuzHKtmYg1envCpcqA713vsPbekbtGk%3D", "title": "The Swapper", "steamAppID": "231160", "salePrice": "2.24", "savings": "85.056704", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/231160/capsule_231x87.jpg?t=1742578969"}, {"dealID": "q1Fc36dOZKcOy4iWahqAvPjsC36g6xaSeZjkhnj8qqk%3D", "title": "Mindcop", "steamAppID": "1517180", "salePrice": "2.24", "savings": "85.056704", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1517180/capsule_231x87.jpg?t=1744981735"}, {"dealID": "Pg3GefGB9FIoOtXhCmVIC%2FwuNP7F7un3e2yUg9YWd30%3D", "title": "Yakuza Kiwami 2", "steamAppID": "927380", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3717340/78a7982f2c48b89ef00024fe4fb7134e5e4a4e03/capsule_231x87.jpg?t=1797348518"}, {"dealID": "QbIiPzOUfE5zpsURDrM%2FeBfGf6dJiWTzz7FEEOT09Ao%3D", "title": "Command and Conquer Remastered Collection", "steamAppID": "1213210", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1213210/capsule_231x87.jpg?t=1779987581"}, {"dealID": "dKW7ww11oLxZtL4wAXTg9gjzyY7TyFc9rqVZtpp7%2Bh4%3D", "title": "Tainted Grail: Conquest", "steamAppID": "1199030", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1199030/capsule_231x87.jpg?t=1797354216"}, {"dealID": "hJLqSkoZAQeqxRaTCgxB0k%2FE6%2Fh0VSkAyEoAklrpZNs%3D", "title": "Citizen Sleeper", "steamAppID": "1578650", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1578650/b875228502cf99c29540c4fd5ba33bdd6989b397/capsule_231x87.jpg?t=1797545899"}, {"dealID": "UqzwFKHR4l4G6tqXRmAVgetrVVdsvplSZnSmYAtA8v8%3D", "title": "Pony Island", "steamAppID": "405640", "salePrice": "0.74", "savings": "85.170341", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/405640/capsule_231x87.jpg?t=1791477267"}, {"dealID": "W5DvJGBbAiMia8bW1xGG31YGJpC9wvWYhCyfbNpA9JI%3D", "title": "Under The Waves", "steamAppID": "1975440", "salePrice": "1.49", "savings": "95.031677", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1975440/fb77a40f8d73f2df0ab7b8902ab0fa910e861ea0/capsule_231x87.jpg?t=1725963350"}, {"dealID": "Z9M0xyIRNKo%2FtehscZEH39Y3m8ETnooq3Du6tdgwoLk%3D", "title": "Roguebook", "steamAppID": "1076200", "salePrice": "1.74", "savings": "93.037215", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1076200/capsule_231x87.jpg?t=1778174412"}, {"dealID": "7uJ0Grx2IwForWYbuZrZokkWMTUibI4b1eRRCnctYrE%3D", "title": "Stories Untold", "steamAppID": "558420", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/558420/capsule_231x87.jpg?t=1793035114"}, {"dealID": "Nca7xmX58zfDQk8N8NKzuoNe%2BLrWjDMKbwAP0TevG7I%3D", "title": "Iconoclasts", "steamAppID": "393520", "salePrice": "2.99", "savings": "85.042521", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/393520/capsule_231x87.jpg?t=1745570624"}, {"dealID": "ugD%2F%2BL7MnFUhZWGVO%2Br5UPnFeCPDGLlQrQDkY4gfN7U%3D", "title": "Lysfanga: The Time Shift Warrior", "steamAppID": "2161620", "salePrice": "0.99", "savings": "95.047524", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2161620/capsule_231x87.jpg?t=1797349737"}, {"dealID": "VZNqIkRYQZOr5OfgRmFAOC1qW%2BixTY7yt%2B5v0iHCPJI%3D", "title": "Old World", "steamAppID": "597180", "salePrice": "3.19", "savings": "92.023006", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/597180/283817ee3881aaf6af93ee7c08b0bc5412e3b4fa/capsule_231x87.jpg?t=1797516336"}, {"dealID": "7v8eMWiU1mHorPOUtLlAi91DMIWhCoquw7wSDBg%2FzkI%3D", "title": "SteamWorld Heist", "steamAppID": "322190", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/322190/capsule_231x87.jpg?t=1726132166"}, {"dealID": "XvdAVEU9b7gYQqsNjJB6TCQtxN8qpubzIpJWMLvEVsQ%3D", "title": "The Witcher: Enhanced Edition Director's Cut", "steamAppID": "20900", "salePrice": "1.49", "savings": "85.085085", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/20900/capsule_231x87.jpg?t=1749200362"}, {"dealID": "WsGdr8u7VzKVcEhPy%2BuEqhvHQegMgCeyKlIthyE7rWI%3D", "title": "Warhammer: Vermintide 2", "steamAppID": "552500", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/552500/b91f14bf166ed1e8d1801b9e0e53ffe8d24f479f/capsule_231x87.jpg?t=1796740737"}, {"dealID": "l7KtB1naNb4PDbjpECJuOfLqnBxx9O%2BMEJjGGZd7u84%3D", "title": "Metro Exodus", "steamAppID": "412020", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/412020/capsule_231x87.jpg?t=1796835825"}, {"dealID": "%2FJwhM6OlBwR6OQuyI79Qgdq677W0%2F0yAIJbyiNlsFak%3D", "title": "Banishers: Ghosts of New Eden", "steamAppID": "1493640", "salePrice": "4.20", "savings": "92.072480", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1493640/capsule_231x87.jpg?t=1763044792"}, {"dealID": "rPSCN3%2FJpoZ0SjQ%2FgDXvmCifMHiePHA9JjbUPcGPS3w%3D", "title": "Portal", "steamAppID": "400", "salePrice": "1.99", "savings": "80.080080", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/400/capsule_231x87.jpg?t=1745368554"}, {"dealID": "OsUSZuoIkuUAYaVA5nTsnE6DUo5kTEgIQKSyHDsINTA%3D", "title": "Battlefield Hardline", "steamAppID": "1238880", "salePrice": "1.99", "savings": "95.023756", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1238880/capsule_231x87.jpg?t=1777391940"}, {"dealID": "UnszkBVW7hGv1zuXaCFrnkS8Kpy6tovfSm2I7r2nU4o%3D", "title": "Slime Rancher", "steamAppID": "433340", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509"}, {"dealID": "ylMa5P5iLyDIMJB%2FkHgCEpi1tQZdclbyGZpyaDaQlXI%3D", "title": "Aztez", "steamAppID": "244750", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/244750/capsule_231x87.jpg?t=1501796182"}, {"dealID": "DGxdu00eBj7NmHmpUFo3r2kmwlzeYN%2BFpn9zf0jXpOw%3D", "title": "AI: THE SOMNIUM FILES - nirvanA Initiative", "steamAppID": "1449200", "salePrice": "5.99", "savings": "85.021255", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1449200/capsule_231x87.jpg?t=1715701149"}, {"dealID": "sztj2UH03fJk%2FLgcdWRnyPZ54Qf%2FUf7EFPuxnsdVOsU%3D", "title": "BattleBlock Theater", "steamAppID": "238460", "salePrice": "4.28", "savings": "87.400648", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/238460/capsule_231x87.jpg?t=1779296698"}, {"dealID": "opvRO6EmojLMoFINeyLgNxW3s7OiHJDIJ5OsYI2Zb%2BU%3D", "title": "Fly'N", "steamAppID": "223730", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/223730/capsule_231x87.jpg?t=1753954633"}, {"dealID": "jw3%2FPWq5mTqvzmI0eR%2Fdoyvhh7EPLdjweccBGkTxYqY%3D", "title": "Dropsy", "steamAppID": "274350", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/274350/capsule_231x87.jpg?t=1725396094"}, {"dealID": "yNN52GHIcHrapIlbIKcBMooCtUritCCECl%2FhivC5xSI%3D", "title": "Onde", "steamAppID": "1676910", "salePrice": "0.97", "savings": "93.066476", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1676910/capsule_231x87.jpg?t=1777453459"}, {"dealID": "VulKM%2Br1T%2BB7T3BQ0el7lvaw%2F%2Fyl%2B495d0vbrZsMPyU%3D", "title": "RAILGRADE", "steamAppID": "1355090", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1355090/7c02d644b8572063f54ce868256dd42fe10d48a3/capsule_231x87.jpg?t=1795481253"}, {"dealID": "N6AVzsCBDLguQVspEytAM%2FoGrog0VRPfS2RQqH%2FKMvM%3D", "title": "Chivalry 2", "steamAppID": "1824220", "salePrice": "3.99", "savings": "90.022506", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1824220/capsule_231x87.jpg?t=1744201613"}, {"dealID": "uu3TmpMjyOdpHgrbi2iww9exW%2BUyrm4POQYuJ7YWQuc%3D", "title": "Stealth Bastard Deluxe", "steamAppID": "209190", "salePrice": "1.29", "savings": "90.069284", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/209190/capsule_231x87.jpg?t=1747738814"}, {"dealID": "tTij2TMgJr5GI2aPQczhvJhSKiYqcl3AV%2BvUMddcUAU%3D", "title": "SteamWorld Heist II", "steamAppID": "2396240", "salePrice": "5.23", "savings": "89.535814", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2396240/6031660b782856922a244fe44115b39268eac8dc/capsule_231x87.jpg?t=1759330639"}, {"dealID": "XU5v9Dm9E%2B2UM4UtgeQArX%2BUP%2BKmmgBXhqN81c2O9JU%3D", "title": "Outlast", "steamAppID": "238320", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/238320/capsule_231x87.jpg?t=1666817106"}, {"dealID": "Ph%2Fnt0YBPdCCrfYAmgtxq%2FIYatlhQx9nKHnjHll6FcM%3D", "title": "1001 Spikes", "steamAppID": "260790", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/260790/capsule_231x87.jpg?t=1591746015"}, {"dealID": "9pIp54N%2FtzkMMTjC5Lqb0hnhNMuGdh%2FNTVG8Q1sJ1gc%3D", "title": "FAR: Lone Sails", "steamAppID": "609320", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/609320/capsule_231x87.jpg?t=1769095038"}, {"dealID": "9Z3aPjsmWC7Kj5l3XRQ7Mftxn0mJsXnfiTyrmx%2Bpc2Q%3D", "title": "When Ski Lifts Go Wrong", "steamAppID": "638000", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/638000/capsule_231x87.jpg?t=1743421609"}, {"dealID": "zuntj1DasObDdfuFNldS4TeW0RAR%2BpeRN94RorhGLdg%3D", "title": "The Last Campfire", "steamAppID": "990630", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990630/capsule_231x87.jpg?t=1725272727"}, {"dealID": "BJODKdo23Gp%2BdAVErkHh9KLxu%2BaEIA3Hk%2FJC9RDburU%3D", "title": "Freedom Fighters", "steamAppID": "1347780", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1347780/capsule_231x87.jpg?t=1600704099"}, {"dealID": "mdMzee7%2FUQjqsCNkD%2B0H4qZygSuaJJpCnp2qy5pt32w%3D", "title": "The Gunk", "steamAppID": "1087760", "salePrice": "1.84", "savings": "95.909293", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1087760/capsule_231x87.jpg?t=1759331134"}, {"dealID": "ItzaKCtDAPDq8RCrn48ObsYBlbZFBaoCNeZ9gTSPvrY%3D", "title": "Hogwarts Legacy", "steamAppID": "990080", "salePrice": "5.99", "savings": "90.015003", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/4617336bf98ab04289173328838f18303673457f/capsule_231x87.jpg?t=1790708992"}, {"dealID": "CoyryML0LMR039mrHIRiquMVW%2FpRm6zbecdtqhyL1L0%3D", "title": "Distant Worlds: Universe", "steamAppID": "261470", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/261470/capsule_231x87.jpg?t=1726821290"}, {"dealID": "qInAA1g4mwRkH4z4X25COihYaOkKLgXqwWs9y1MjF9Y%3D", "title": "MORDHAU", "steamAppID": "629760", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/629760/a3c23c764d4e2184322980bc8e40f69dafb99e2a/capsule_231x87.jpg?t=1777933284"}, {"dealID": "mGKKM0YlaEPhCdpF9ggTLKXz4w4yqq57%2F%2BBOwAyLlzY%3D", "title": "Trine 4: The Nightmare Prince", "steamAppID": "690640", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/690640/2f8046e5409963a84cec48d9c116f7ec287b9f76/capsule_231x87.jpg?t=1793616299"}, {"dealID": "eHoLuZEn%2FcJm4z8Z7vvfxMp8bAld9ZlmM6arRYjhEVI%3D", "title": "Wizardry 8", "steamAppID": "245450", "salePrice": "1.49", "savings": "85.085085", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/245450/capsule_231x87.jpg?t=1774276664"}, {"dealID": "Ch%2FHKWQ68sTiVdnFNvwSmNIsilgIBRDtrWW4XF7iJsY%3D", "title": "METAL EDEN", "steamAppID": "990380", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990380/7351895b7c93b920b0e2861634e659187c6e760f/capsule_231x87.jpg?t=1760540216"}, {"dealID": "Emke7m9VWcAU%2B7apFaQ5B6CUOJziWE0lr5t1qTQg5G0%3D", "title": "Goodbye Deponia", "steamAppID": "241910", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/241910/capsule_231x87.jpg?t=1793896617"}, {"dealID": "qay5h2%2F6Lexy0yBwtKUDybjsvJLt5upFZQg1h26DkjI%3D", "title": "Darkwood", "steamAppID": "274520", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/274520/b2902056c13270bba1d4aba1c91a2cb36beb175e/capsule_231x87.jpg?t=1797518107"}, {"dealID": "ILSwgoZ4RwEsnMoct%2BIH0ZQEuKg0eYK23Oflq1WgE5o%3D", "title": "Yakuza Kiwami", "steamAppID": "834530", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3717330/435c187b30f2adac3e6565d3c927910c0587c4de/capsule_231x87.jpg?t=1796997636"}, {"dealID": "cdJntIN84g4dRo3rqt8izoxL1Xg%2FL2uOcACwHEmAjfI%3D", "title": "Monster Energy Supercross - The Official Videogame 2", "steamAppID": "882020", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/882020/capsule_231x87.jpg?t=1728478491"}, {"dealID": "GyFPndoGfmbB5eAMuoQCxRQH4A%2B5TWDewHo2%2Fy9zPAA%3D", "title": "Cross Blitz", "steamAppID": "1619520", "salePrice": "5.74", "savings": "75.032623", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1619520/3fb6f03251e2fd888711664451a17c6adb7fc72f/capsule_231x87.jpg?t=1796911513"}, {"dealID": "LC4E%2BARf7Ilc9Y%2ByK5ObmKRrtjxEwY5%2Bu97zrBdi%2Bj8%3D", "title": "Mortal Kombat11", "steamAppID": "976310", "salePrice": "4.99", "savings": "90.018004", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/976310/capsule_231x87.jpg?t=1780429525"}, {"dealID": "fWiWe66c%2BRD0iC3wIKwwX8yxZuxj4YaKKRyiA5AABxk%3D", "title": "Shadowgrounds Survivor", "steamAppID": "11200", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/11200/capsule_231x87.jpg?t=1725011465"}, {"dealID": "I3HGB6gXQcdLURYgQgxVStgYsnPDXwFyfc3DdegvOrY%3D", "title": "Race the Sun", "steamAppID": "253030", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/253030/capsule_231x87.jpg?t=1794847862"}, {"dealID": "hyrsbxrublSxbinlAk1myzrG9i0iNz6xne43IdUmiA0%3D", "title": "PAYDAY 2", "steamAppID": "218620", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/218620/9b17e777e86da773987d7fcfa7540e293915a7db/capsule_231x87_alt_assets_2.jpg?t=1797602975"}, {"dealID": "3Wq2nuaqCwVa9HVp8KQth%2FSU4T06wXvVdMncNwphqx4%3D", "title": "Semblance", "steamAppID": "700160", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/700160/capsule_231x87.jpg?t=1680797529"}, {"dealID": "AdhSnoVmZe5ISORSl6Jj9Fg00WLrT%2F4UvC3FA9WXJZE%3D", "title": "Invincible Presents: Atom Eve", "steamAppID": "2060870", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2060870/capsule_231x87.jpg?t=1731368197"}, {"dealID": "NYJdHVXbL5OEsNHRdGvlb0WQDWchcqx4PTvxqHEiJS4%3D", "title": "Attentat 1942", "steamAppID": "676630", "salePrice": "0.87", "savings": "92.083712", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/676630/capsule_231x87.jpg?t=1755001470"}, {"dealID": "XhdaphoqPFV2dl6MtPYcKItazwVt9ldkx4ybvnmPfZ0%3D", "title": "Tomb Raider: Underworld", "steamAppID": "8140", "salePrice": "0.98", "savings": "89.098999", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8140/capsule_231x87.jpg?t=1729009496"}, {"dealID": "wVSMfNngwSH659CMc6aDUC2A7Bw2rhCjzTXFpggFaLs%3D", "title": "Impulsion", "steamAppID": "811270", "salePrice": "1.29", "savings": "90.069284", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/811270/capsule_231x87.jpg?t=1722517971"}, {"dealID": "t1lqDapKKHV6EtRdJhAg1Z8KdKx1dZfykebFM5MWgfA%3D", "title": "A Plague Tale: Innocence", "steamAppID": "752590", "salePrice": "3.99", "savings": "90.022506", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/capsule_231x87.jpg?t=1784712345"}, {"dealID": "TQYOQwcaI9cDyUchi%2BFYbweXjytJ8Sb0PUMgiyaK7rE%3D", "title": "MotoGP 14", "steamAppID": "256390", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/256390/capsule_231x87.jpg?t=1728478081"}, {"dealID": "hz73JxyUB2xNG3rNqBY7V2XKj9UTE2dWUIZAfmTdvMk%3D", "title": "Left 4 Dead 2", "steamAppID": "550", "salePrice": "1.99", "savings": "80.080080", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/550/capsule_231x87.jpg?t=1772742214"}, {"dealID": "xxeBJdYG2vuyKEIu7s6tKMIYsElCCXpQq9sFQuBQsKU%3D", "title": "Left 4 Dead", "steamAppID": "500", "salePrice": "1.99", "savings": "80.080080", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/500/capsule_231x87.jpg?t=1745368560"}, {"dealID": "ZblEZO%2Fy4fXzX2MPHRLN%2FMTI1Q1hXXXPFMvMrud8%2B6Y%3D", "title": "Prince of Persia: The Sands of Time", "steamAppID": "13600", "salePrice": "1.99", "savings": "80.080080", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/13600/capsule_231x87.jpg?t=1720535333"}, {"dealID": "BlVxrVeavhnmY1tbKXOrDvBQAQuSErIY4VZbeH1YMBM%3D", "title": "Jotun: Valhalla Edition", "steamAppID": "323580", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/323580/capsule_231x87.jpg?t=1752500989"}, {"dealID": "pwBfc7ANBMDSvhpNi3bkvCpBuG2negkJLfD3RwIo9G4%3D", "title": "Goetia", "steamAppID": "421740", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/421740/capsule_231x87.jpg?t=1775042617"}, {"dealID": "C6jS0cMOJaii7ZlifRiOshgANjEMhPqCHATiC3PzfnI%3D", "title": "Anarcute", "steamAppID": "390720", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/390720/capsule_231x87.jpg?t=1781884646"}, {"dealID": "aN8Pts0iKYHPB5E4ylPqEAydB4jWBv1q1uEQ%2FlScpDY%3D", "title": "Splasher", "steamAppID": "446840", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/446840/capsule_231x87.jpg?t=1656581950"}, {"dealID": "7czBRcodX4PQSkLQKhLIzUn1WnL%2BQRAeUM6DRu3kiog%3D", "title": "Wanderlust Travel Stories", "steamAppID": "1051410", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1051410/capsule_231x87.jpg?t=1724948951"}, {"dealID": "DDrPikONqnsaoo%2BvSNpTRn%2FwjZncJs8B85qbBOQUSQg%3D", "title": "WRC 9 FIA World Rally Championship", "steamAppID": "1267540", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1267540/capsule_231x87.jpg?t=1725354407"}, {"dealID": "gG2%2Bohshlnn7OrFVMY0XyW%2FmVNngWNdY1auy7L5aOAc%3D", "title": "Titanfall 2", "steamAppID": "1237970", "salePrice": "4.49", "savings": "85.028343", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1237970/capsule_231x87.jpg?t=1796675885"}, {"dealID": "4G9c98ztVqlaxxE%2F%2F%2FovSuxE%2BDQUUqHUbgYq9epgrzk%3D", "title": "Crayon Physics Deluxe", "steamAppID": "26900", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/26900/capsule_231x87.jpg?t=1667476228"}, {"dealID": "Zte5n3zZh%2B5tPGsft1uImQFLacD%2BFv2zdunTXA0I9fk%3D", "title": "Hitman Absolution", "steamAppID": "203140", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/203140/capsule_231x87.jpg?t=1734461136"}, {"dealID": "cmJeDS%2FYRfcKqU0nGBqIp0eYF5YrqMxmfQstbG36y5g%3D", "title": "Everspace", "steamAppID": "396750", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/396750/capsule_231x87.jpg?t=1797365078"}, {"dealID": "rR7LqIwS6jZ0raFEXU577MgqK7CyWi%2Ff01OEPw6oHes%3D", "title": "Tropico 3", "steamAppID": "23490", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/23490/capsule_231x87.jpg?t=1755702268"}, {"dealID": "Wa5qiz7qG5nJuDKq5uViAywtw8kcM95uODQ96RKRb3Q%3D", "title": "The Inner World - The Last Wind Monk", "steamAppID": "613470", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/613470/capsule_231x87.jpg?t=1717679611"}, {"dealID": "zgKPO0K0tU4PNWWCa%2BcMUDK1j6FnXB5G07rtN2WxUS8%3D", "title": "Fury Unleashed", "steamAppID": "465200", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/465200/capsule_231x87.jpg?t=1773911906"}, {"dealID": "yiI5lILBvK%2FkMX7fzggAOFBoCU1Yio3AY9vvMQ0oMkg%3D", "title": "Pirates Outlaws", "steamAppID": "1046300", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1046300/capsule_231x87.jpg?t=1765177618"}, {"dealID": "RzD8sHT7%2FcSsmAi%2BerKnf%2Bpy%2FwCfq20ZxuDUR7W%2BoHw%3D", "title": "Escape Academy", "steamAppID": "1812090", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1812090/capsule_231x87.jpg?t=1794083770"}, {"dealID": "zjRvikcDOHB2oBlaYPGpZFkyl7PT7XiU1tIi9kh0phc%3D", "title": "Bears in Space", "steamAppID": "1309620", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1309620/capsule_231x87.jpg?t=1758953155"}, {"dealID": "51HFWDmHr9hMUu6223BxcnfYvFhYiAFLSNYA7x0s338%3D", "title": "Supraland", "steamAppID": "813630", "salePrice": "2.99", "savings": "85.042521", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/813630/a823c875901f576af7de76f289cc18efa4edee29/capsule_231x87.jpg?t=1748353298"}, {"dealID": "eRFCAzcomVu%2BZw84q5%2FnlxEI%2B6kIciZSZzYAmNEZCGw%3D", "title": "NightSky", "steamAppID": "99700", "salePrice": "0.99", "savings": "90.090090", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/99700/capsule_231x87.jpg?t=1591749409"}, {"dealID": "xZ%2BIyL4wQ1FRXV7WtHT8SUyLjjDYIMR2HQgbEYNJj%2B4%3D", "title": "Fallout 3", "steamAppID": "22300", "salePrice": "2.49", "savings": "75.075075", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/22300/capsule_231x87.jpg?t=1732208474"}, {"dealID": "d7qu6rU0j8HvFxBS6NrlM8PdWjD9zYYeX0LqcK3yGAw%3D", "title": "Mordheim: City of the Damned", "steamAppID": "276810", "salePrice": "1.39", "savings": "93.046523", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/276810/capsule_231x87.jpg?t=1793970228"}, {"dealID": "C14A5iicAaBV%2BvyoNKlJg14nGVPnFtVVitQR0i4EK4c%3D", "title": "Sparklite", "steamAppID": "943140", "salePrice": "2.48", "savings": "95.998064", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/943140/capsule_231x87.jpg?t=1748380634"}, {"dealID": "LrE7sfHWmMC65Laez7HJMar56CAhxH3LxY6%2FLOeMhQw%3D", "title": "BioShock (2007)", "steamAppID": "7670", "salePrice": "3.99", "savings": "80.040020", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/7670/capsule_231x87.jpg?t=1796926728"}, {"dealID": "ALUxdSfwAck8ZH%2FIiQdQEb6jFxx8Wx4zUmb1CiDeobU%3D", "title": "Moving Out", "steamAppID": "996770", "salePrice": "2.49", "savings": "90.036014", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/996770/capsule_231x87.jpg?t=1781014487"}, {"dealID": "bMLqCdqqjD5DJyz4b8VAzHTEmaAsOjf%2FPOZFLFxyxko%3D", "title": "DIVE or DIE - Children of Rain", "steamAppID": "3590290", "salePrice": "13.48", "savings": "71.904960", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3590290/bf04883a8481f6ddc7bde6ea86e1372e6b090292/capsule_231x87.jpg?t=1785164308"}, {"dealID": "Ersqftfht15yRvVi%2BQtYqzHcXHuORprGmyDT0uvo5zc%3D", "title": "Homeworld Remastered Collection", "steamAppID": "244160", "salePrice": "5.24", "savings": "85.024293", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/244160/capsule_231x87.jpg?t=1781819205"}, {"dealID": "TywNh9MN5I7jy7sYQVmsok6PjGeVeSvVJ4LXS9D8Hk4%3D", "title": "Anomaly Agent", "steamAppID": "2378620", "salePrice": "1.79", "savings": "85.070892", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2378620/capsule_231x87.jpg?t=1785769799"}, {"dealID": "NPefYyfzS6YK5wFPNPdTqj5w6I3%2F62eTCYBdRBwbrWs%3D", "title": "Detroit: Become Human", "steamAppID": "1222140", "salePrice": "3.99", "savings": "90.022506", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/capsule_231x87.jpg?t=1667468479"}, {"dealID": "%2F9BqOcwCg6Q6X%2BW2nwWkrlUVG%2B%2B85qODFmAm85CvajQ%3D", "title": "Endless Space 2", "steamAppID": "392110", "salePrice": "3.99", "savings": "90.022506", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/392110/capsule_231x87.jpg?t=1789465620"}, {"dealID": "v%2BNGUc7kMeoQ%2FFWRFbPR1lSwtlnKR2QLG5UnfBRoEmo%3D", "title": "Tom Clancy's Splinter Cell Chaos Theory", "steamAppID": "13570", "salePrice": "2.49", "savings": "75.075075", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/13570/capsule_231x87.jpg?t=1764776065"}, {"dealID": "B%2BP8xo9yxMT0PpDOf0gW0ZFl5%2F5V8yd9ViW0kloPGQ8%3D", "title": "Joe Dever's Lone Wolf HD Remastered", "steamAppID": "279440", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/279440/capsule_231x87.jpg?t=1725898599"}, {"dealID": "kRObGZLn4nmp1yy4uTd69iobtPC4nWuqjsxPKS3MPqI%3D", "title": "Everything", "steamAppID": "582270", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/582270/capsule_231x87.jpg?t=1793237175"}, {"dealID": "MeF%2BW%2BXLrynxQDxVkQJj0%2FusUVSRkZv0tf5oYGCuy6w%3D", "title": "The Adventure Pals", "steamAppID": "396710", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/396710/capsule_231x87.jpg?t=1726581654"}, {"dealID": "yHwHEUOSnAYu2oHH4egqsPEsay39S2LKabnrOT2v2JM%3D", "title": "The Textorcist: The Story of Ray Bibbia", "steamAppID": "940680", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/940680/capsule_231x87.jpg?t=1754643092"}, {"dealID": "7ZM2K79CnwSBONNrfXiG9RYk5%2FwFBGTdArq5BBOaR7U%3D", "title": "Sunblaze", "steamAppID": "1525660", "salePrice": "1.49", "savings": "90.060040", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1525660/capsule_231x87.jpg?t=1754388626"}, {"dealID": "bj%2B5z967kX%2FPGICjEnf0DZNvfJ%2FgKx8kXaqJjV4Wtms%3D", "title": "Possessor(s)", "steamAppID": "2132890", "salePrice": "1.49", "savings": "85.085085", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2132890/7aec32ef73e2eb46ea6e5be14740695148d9f000/capsule_231x87.jpg?t=1766931447"}, {"dealID": "6WBG2eTarBQeTFghHtwXIzyNZXScjYFxsvpequq1iEA%3D", "title": "The Forgotten City", "steamAppID": "874260", "salePrice": "3.74", "savings": "85.034014", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/874260/capsule_231x87.jpg?t=1769440598"}, {"dealID": "IFYr9AIXHCkSKU0rkj1Tl2V1Cvk%2BWPz%2FmGaH2%2F%2BufYc%3D", "title": "Warhammer: End Times - Vermintide", "steamAppID": "235540", "salePrice": "2.99", "savings": "90.030010", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/235540/13b1be07e53f1febe5c229b8539e5a964dfbecc5/capsule_231x87.jpg?t=1796807924"}, {"dealID": "I%2BKyFHIkqTza%2FEM3EEeICP%2F0UyJGfB%2FXej9zQ%2BxEf6I%3D", "title": "Need for Speed Heat", "steamAppID": "1222680", "salePrice": "3.49", "savings": "95.013573", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222680/capsule_231x87.jpg?t=1777414224"}, {"dealID": "wfDzvdz0Vq6WqyR5hnSi%2FmKPDQCpooVKJkLZesIBcZc%3D", "title": "Swan Song", "steamAppID": "3265290", "salePrice": "5.06", "savings": "66.221629", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3265290/bf600665f05398294faeb1f9a3639ca991e2ef30/capsule_231x87.jpg?t=1797520354"}, {"dealID": "RneahqTCq%2BKwYNvmRGPD3lfR5mt93egyAONAFi64qpc%3D", "title": "Mediterranea Inferno", "steamAppID": "2103680", "salePrice": "2.24", "savings": "85.056704", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2103680/capsule_231x87.jpg?t=1727787632"}, {"dealID": "kTo%2BoLjLWd7NMfESpEkkooQVkZznh1nP6fvUZ5m1%2Fd0%3D", "title": "No Place Like Home", "steamAppID": "1472660", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1472660/capsule_231x87.jpg?t=1792437002"}, {"dealID": "CnFnxPpXlp1agkQ7yHYxiHfSCQ6GK8s5WlMPZmd4qHg%3D", "title": "RiMS Racing", "steamAppID": "1346010", "salePrice": "0.99", "savings": "95.047524", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1346010/capsule_231x87.jpg?t=1759396011"}, {"dealID": "FYkc9rJX1dCWV3lNGrIJGadw3hNLLiEkZQwxmMCYzL8%3D", "title": "GRIP: Combat Racing", "steamAppID": "396900", "salePrice": "2.98", "savings": "93.374833", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/396900/f97cd8328e18c244922d9b7c65458aaac4b716f4/capsule_231x87_alt_assets_4.jpg?t=1797508971"}, {"dealID": "pnmef7xhjpt2t5KKGYAZ3LalaEHqw7xIRvzSttFhemI%3D", "title": "Chaos on Deponia", "steamAppID": "220740", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/220740/capsule_231x87.jpg?t=1793896532"}, {"dealID": "nNrTCLD%2BZx85p1jM2qNEakFiEXaeuqbJtxEiJbM9AyI%3D", "title": "Ken Follett's The Pillars of the Earth", "steamAppID": "234270", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/234270/capsule_231x87.jpg?t=1793892015"}, {"dealID": "vC%2Fc4CdttwEL0YqeqRnecwCxbLOK6HIdBCNyku11KEI%3D", "title": "Dead Space 3", "steamAppID": "1238060", "salePrice": "1.99", "savings": "90.045023", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1238060/capsule_231x87.jpg?t=1794430344"}, {"dealID": "aM%2FwlRYvYES0Xzqw%2BxWNDihJpcSrvzKTx8jmQzisauQ%3D", "title": "Tomb Raider: Legend", "steamAppID": "7000", "salePrice": "0.97", "savings": "86.123033", "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/7000/capsule_231x87.jpg?t=1729009388"}];
 
 const estudios = ["Todos", ...new Set(jogos.map((j) => j.estudio))];
 
@@ -273,9 +56,42 @@ export default function App() {
   const [busca, setBusca] = useState("");
   const [estudioAtivo, setEstudioAtivo] = useState("Todos");
   const [carrinho, setCarrinho] = useState([]);
+  const [carrinhoAberto, setCarrinhoAberto] = useState(false);
+  const [destaqueAtual, setDestaqueAtual] = useState(0);
+  const [loginAberto, setLoginAberto] = useState(false);
+  const [usuario, setUsuario] = useState(() => localStorage.getItem("levelgames-usuario") || "");
+  const [nomeLogin, setNomeLogin] = useState("");
+  const [modoLogin, setModoLogin] = useState("entrar");
+  const [favoritos, setFavoritos] = useState(() => JSON.parse(localStorage.getItem("levelgames-favoritos") || "[]"));
+  const [jogoDetalhe, setJogoDetalhe] = useState(null);
+  const [paginaAjuda, setPaginaAjuda] = useState(false);
+  const [chatAberto, setChatAberto] = useState(false);
+  const [mensagensChat, setMensagensChat] = useState([{ de: "bot", texto: "Oi! Sou o suporte da LevelGames. Pergunta sobre compra, cupom, chave ou conta." }]);
+  const [textoChat, setTextoChat] = useState("");
+  function enviarChat() { const pergunta = textoChat.trim(); if (!pergunta) return; const p = pergunta.toLowerCase(); const resposta = p.includes("cupom") ? "Usa LEVELGAMES10 no carrinho para 10% de desconto na simulação." : p.includes("chave") || p.includes("entrega") ? "Numa loja real a chave chegaria na tela e no e-mail. Aqui é demonstração." : p.includes("conta") || p.includes("login") ? "O login é só demonstração, nada é enviado." : p.includes("preço") || p.includes("preco") ? "Os preços do catálogo são de demonstração e as ofertas são convertidas para reais." : "Entendi. Nesta loja conceito a compra é simulada, sem pagamento real. Quer saber do cupom, da chave ou da conta?"; setMensagensChat([...mensagensChat, { de: "voce", texto: pergunta }, { de: "bot", texto: resposta }]); setTextoChat(""); }
+  const [ofertasVivas, setOfertasVivas] = useState([]);
+  const [carregandoOfertas, setCarregandoOfertas] = useState(true);
+  const [paginasOfertas, setPaginasOfertas] = useState(1);
+  useEffect(() => {
+    setCarregandoOfertas(true);
+    Promise.all([0, 1, 2, 3, 4].map((pagina) => fetch(`https://www.cheapshark.com/api/1.0/deals?storeID=1&pageSize=60&pageNumber=${pagina}&sortBy=DealRating`).then((r) => r.json()).catch(() => [])))
+      .then((paginas) => {
+        const todas = paginas.flat().filter((o) => o && o.steamAppID && o.title);
+        const unicas = [...new Map(todas.map((o) => [o.title.toLowerCase(), o])).values()];
+        setOfertasVivas(unicas.length ? unicas : ofertasReserva);
+      })
+      .catch(() => setOfertasVivas(ofertasReserva))
+      .finally(() => setCarregandoOfertas(false));
+  }, []);
+  useEffect(() => { const t = setInterval(() => setDestaqueAtual((d) => (d + 1) % 5), 5000); return () => clearInterval(t); }, []);
+  useEffect(() => { localStorage.setItem("levelgames-favoritos", JSON.stringify(favoritos)); }, [favoritos]);
+  function alternarFavorito(id) { setFavoritos(favoritos.includes(id) ? favoritos.filter((f) => f !== id) : [...favoritos, id]); }
+  function entrar() { const nome = nomeLogin.trim() || "Jogador"; setUsuario(nome); localStorage.setItem("levelgames-usuario", nome); setLoginAberto(false); }
+  function sair() { setUsuario(""); localStorage.removeItem("levelgames-usuario"); }
 
   function adicionarAoCarrinho(jogo) {
     setCarrinho([...carrinho, jogo]);
+    setCarrinhoAberto(true);
   }
 
   function removerDoCarrinho(indice) {
@@ -283,89 +99,98 @@ export default function App() {
   }
 
   const totalCarrinho = carrinho.reduce((soma, jogo) => soma + jogo.preco, 0);
+  const [cupom, setCupom] = useState("");
+  const [cupomAplicado, setCupomAplicado] = useState(false);
+  const [compraFinalizada, setCompraFinalizada] = useState(false);
+  const desconto = cupomAplicado ? totalCarrinho * 0.1 : 0;
+  const totalFinal = totalCarrinho - desconto;
+
+  function aplicarCupom() {
+    setCupomAplicado(cupom.trim().toUpperCase() === "LEVELGAMES10");
+  }
+
+  function finalizarCompra() {
+    setCompraFinalizada(true);
+    setCarrinhoAberto(false);
+    setCarrinho([]);
+    setCupom("");
+    setCupomAplicado(false);
+  }
 
   const jogosFiltrados = jogos.filter((jogo) => {
     const combinaBusca = jogo.nome.toLowerCase().includes(busca.toLowerCase());
-    const combinaEstudio =
-      estudioAtivo === "Todos" || jogo.estudio === estudioAtivo;
+    const combinaEstudio = estudioAtivo === "Todos" || jogo.estudio === estudioAtivo;
     return combinaBusca && combinaEstudio;
   });
 
-  const destaque = jogos.find((j) => j.nome === "Elden Ring");
+  const destaques = [31,16,15,23,19].map((id) => jogos.find((j) => j.id === id));
+  const destaque = destaques[destaqueAtual];
 
   return (
-    <div className="min-h-screen bg-[#171a21] text-zinc-200">
-      <header className="sticky top-0 z-50 bg-[#171a21]/95 backdrop-blur border-b border-white/10">
-        <div className="max-w-[1400px] mx-auto px-6 py-4 flex items-center gap-6">
-          <a
-            href="#"
-            className="flex items-center gap-2 font-bold text-lg text-white"
-          >
-            <span className="font-bold text-lg text-white">
-              Level<span className="text-violet-400">Games</span>
-            </span>
-          </a>
+    <div className="min-h-screen bg-[#101114] text-zinc-200">
+      <div className="bg-[#17181d] border-b border-white/10 text-white text-center text-xs font-bold py-2 px-4">Loja conceito de portfólio · compra simulada, sem pagamento real</div>
+      <header className="sticky top-3 z-50 mx-3 md:mx-6 rounded-2xl border border-white/10 bg-white/[0.04] shadow-lg shadow-black/30 backdrop-blur-xl">
+        <div className="max-w-[1400px] mx-auto px-5 py-2 flex items-center gap-5">
+          <button onClick={() => setPaginaAjuda(false)} className="flex items-center gap-2 font-bold text-lg text-white">
+            <span className="inline-block w-4 h-4 rotate-45 bg-emerald-400" />
+            <span>Level<span className="text-emerald-400">Games</span></span>
+          </button>
           <nav className="hidden xl:flex gap-5 text-sm font-semibold uppercase">
-            <a href="#catalogo" className="hover:text-white">
-              Catálogo
-            </a>
-            <a href="#faq" className="hover:text-white">
-              Dúvidas
-            </a>
+            <a href="#catalogo" className="hover:text-white">Catálogo</a>
+            <button onClick={() => setPaginaAjuda(true)} className="hover:text-white uppercase">Ajuda / Suporte</button>
           </nav>
-          <button className="ml-auto px-4 py-2 rounded bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold">
+          {usuario ? <button onClick={sair} className="ml-auto px-4 py-2 rounded bg-white/10 hover:bg-white/20 text-white text-sm font-bold">Olá, {usuario} · Sair</button> : <button onClick={() => setLoginAberto(true)} className="ml-auto px-4 py-2 rounded bg-white/10 hover:bg-white/20 text-white text-sm font-bold">Entrar</button>}
+          <button onClick={() => setCarrinhoAberto(true)} className="px-4 py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold">
             Carrinho ({carrinho.length})
           </button>
         </div>
       </header>
 
-      <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-r from-[#1b2838] via-[#232d4a] to-[#171a21]">
-        <div className="max-w-[1400px] mx-auto px-6 py-14 grid md:grid-cols-2 gap-10 items-center">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-violet-300">
-              Destaque da loja
-            </p>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-white mt-3">
-              Sua biblioteca, sem complicação.
-            </h1>
-            <p className="text-zinc-300 mt-4 max-w-md">
-              Catálogo com os maiores estúdios, capas oficiais e envio
-              instantâneo da chave após a compra.
-            </p>
-            <a
-              href="#catalogo"
-              className="inline-block mt-6 px-6 py-3 rounded bg-violet-600 hover:bg-violet-500 text-white font-bold"
-            >
-              Ver catálogo completo
-            </a>
-            <p className="text-xs text-zinc-400 mt-4">
-              {jogos.length} itens · EA, Ubisoft, Rockstar, Capcom e mais
-            </p>
+            {paginaAjuda ? (
+        <main className="max-w-[900px] mx-auto px-6 py-12">
+          <button onClick={() => setPaginaAjuda(false)} className="text-sm font-bold text-emerald-400 hover:text-emerald-300">← Voltar para a loja</button>
+          <h1 className="text-4xl font-extrabold text-white mt-4">Ajuda e suporte</h1>
+          <p className="text-zinc-400 mt-2">Dúvidas frequentes da LevelGames, loja conceito de portfólio.</p>
+          <div className="mt-8 space-y-3">
+            {[["Como funciona a compra?","Escolha o jogo, adicione ao carrinho e finalize a compra simulada. Nenhum pagamento real é feito."],["Onde recebo minha chave?","Numa loja real, a chave apareceria na tela e no e-mail. Nesta demonstração, ela é simulada."],["O cupom funciona?","Sim, tenta LEVELGAMES10 no carrinho para 10% de desconto na simulação."],["Preciso criar conta?","Não. O login é só demonstração e nada é enviado ou armazenado fora do teu navegador."],["Os preços das ofertas são reais?","As ofertas vêm de uma API pública e são convertidas para reais como referência. Confira sempre na loja oficial."]].map(([pergunta,resposta]) => (
+              <details key={pergunta} className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-5">
+                <summary className="cursor-pointer font-bold text-white">{pergunta}</summary>
+                <p className="text-sm text-zinc-300 mt-3">{resposta}</p>
+              </details>
+            ))}
           </div>
-          <div className="hidden md:flex justify-end">
-            <img
-              src={destaque.capa}
-              alt={`Capa de ${destaque.nome}`}
-              className="w-56 aspect-[3/4] object-cover rounded shadow-2xl rotate-2"
-            />
+          <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6">
+            <h2 className="font-bold text-white">Ainda precisa de ajuda?</h2>
+            <p className="text-sm text-zinc-400 mt-1">Suporte em português, pensado para jogadores do Brasil.</p>
+            <button onClick={() => setPaginaAjuda(false)} className="mt-4 px-5 py-2.5 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Voltar e continuar comprando</button>
+          </div>
+        </main>
+      ) : (<>
+<section className="relative overflow-hidden border-b border-white/10 bg-[#101114]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)", backgroundSize: "44px 44px" }}>
+        <img src={destaque.capa} alt="" aria-hidden="true" className="absolute right-6 top-1/2 hidden md:block h-[92%] -translate-y-1/2 rounded-2xl object-contain opacity-95 shadow-2xl ring-1 ring-white/15" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#101114] via-[#101114]/75 to-transparent" />
+        <div className="relative max-w-[1400px] mx-auto px-6 py-10">
+          <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">Destaques da LevelGames</p>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white mt-3 max-w-2xl leading-tight">{destaque.nome}</h1>
+          <p className="text-zinc-300 mt-4 max-w-md">{destaque.estudio} em destaque. {jogos.length} itens no catálogo, busca rápida e carrinho funcionando.</p>
+          <button onClick={() => adicionarAoCarrinho(destaque)} className="mt-6 px-6 py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Adicionar ao carrinho · {formatarPreco(destaque.preco)}</button>
+          <div className="mt-8 flex items-center gap-3">
+            <button onClick={() => setDestaqueAtual((destaqueAtual - 1 + destaques.length) % destaques.length)} className="w-10 h-10 rounded-full bg-white/10 hover:bg-emerald-500 hover:text-zinc-950 text-white font-bold" aria-label="Destaque anterior">‹</button>
+            <div className="flex gap-3">{destaques.map((jogo, i) => (<button key={jogo.id} onClick={() => setDestaqueAtual(i)} className={`overflow-hidden rounded-lg ring-2 transition hover:-translate-y-1 ${i === destaqueAtual ? "ring-emerald-400" : "ring-white/10 opacity-60 hover:opacity-100"}`} aria-label={`Ver ${jogo.nome}`}><img src={jogo.capa} alt="" className="h-24 w-[68px] object-cover" /></button>))}</div>
+            <button onClick={() => setDestaqueAtual((destaqueAtual + 1) % destaques.length)} className="w-10 h-10 rounded-full bg-white/10 hover:bg-emerald-500 hover:text-zinc-950 text-white font-bold" aria-label="Próximo destaque">›</button>
           </div>
         </div>
       </section>
 
       <main id="catalogo" className="max-w-[1400px] mx-auto px-6 py-12">
         <div className="flex flex-col md:flex-row md:items-center gap-4 mb-6">
-          <h2 className="text-2xl font-bold text-white">
-            Catálogo completo{" "}
-            <span className="text-zinc-400 text-base">
-              ({jogosFiltrados.length} itens)
-            </span>
-          </h2>
+          <h2 className="text-2xl font-bold text-white">Ofertas e catálogo <span className="text-zinc-400 text-base">({jogosFiltrados.length} itens)</span></h2>
           <input
             type="text"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar jogo..."
-            className="md:ml-auto w-full md:w-[420px] px-4 py-2.5 rounded bg-[#1b2838] border border-white/10 text-white outline-none focus:border-violet-400"
+            className="md:ml-auto w-full md:w-[420px] px-4 py-2.5 rounded bg-[#17181d] border border-white/10 text-white outline-none focus:border-emerald-400"
           />
         </div>
 
@@ -374,7 +199,7 @@ export default function App() {
             <button
               key={estudio}
               onClick={() => setEstudioAtivo(estudio)}
-              className={`px-3 py-1.5 rounded text-xs font-bold uppercase border transition-colors ${estudioAtivo === estudio ? "bg-violet-600 border-violet-500 text-white" : "bg-[#1b2838] border-white/10 text-zinc-300 hover:text-white"}`}
+              className={`px-3 py-1.5 rounded text-xs font-bold uppercase border transition-colors ${estudioAtivo === estudio ? "bg-emerald-500 border-emerald-400 text-white" : "bg-[#17181d] border-white/10 text-zinc-300 hover:text-white"}`}
             >
               {estudio}
             </button>
@@ -383,104 +208,143 @@ export default function App() {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
           {jogosFiltrados.map((jogo) => (
-            <article
-              key={jogo.id}
-              className="group bg-[#1b2838] rounded overflow-hidden hover:ring-1 hover:ring-violet-400/60 transition"
-            >
+            <article key={jogo.id} className="group relative bg-[#17181d] rounded-2xl overflow-hidden hover:ring-1 hover:ring-emerald-400/50 transition cursor-pointer hover:-translate-y-1 shadow-lg shadow-black/30" onClick={() => setJogoDetalhe(jogo)}>
+              <button onClick={(e) => { e.stopPropagation(); alternarFavorito(jogo.id); }} className={`absolute right-2 top-2 z-10 w-8 h-8 rounded-full font-bold ${favoritos.includes(jogo.id) ? "bg-emerald-500 text-zinc-950" : "bg-black/60 text-white"}`} aria-label="Favoritar">{favoritos.includes(jogo.id) ? "♥" : "♡"}</button>
               {jogo.capa ? (
-                <img
-                  src={jogo.capa}
-                  alt={`Capa de ${jogo.nome}`}
-                  loading="lazy"
-                  className="aspect-[3/4] w-full object-cover group-hover:scale-[1.03] transition-transform"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
+                <img src={jogo.capa} alt={`Capa de ${jogo.nome}`} loading="lazy" className={`${jogo.estudio === "Gift Cards" ? "aspect-[3/4] object-contain bg-[#121317]" : "aspect-[3/4] object-cover rounded-xl"} w-full group-hover:scale-[1.03] transition-transform`} onError={(e) => { e.currentTarget.style.display = "none"; }} />
               ) : (
-                <div className="aspect-[3/4] bg-gradient-to-b from-violet-800/70 to-[#1b2838] flex items-center justify-center p-4 text-center font-bold text-white">
-                  {jogo.nome}
-                </div>
+                <div className="aspect-[3/4] bg-gradient-to-b from-zinc-700/70 to-[#17181d] flex items-center justify-center p-4 text-center font-bold text-white">{jogo.nome}</div>
               )}
               <div className="p-3">
-                <p className="text-sm font-semibold text-white leading-snug">
-                  {jogo.nome}
-                </p>
+                <p className="text-sm font-semibold text-white leading-snug">{jogo.nome}</p>
                 <p className="text-xs text-zinc-400 mt-0.5">{jogo.estudio}</p>
-                <p className="text-sm font-bold text-violet-300 mt-2">
-                  {formatarPreco(jogo.preco)}
-                </p>
-                <button
-                  onClick={() => adicionarAoCarrinho(jogo)}
-                  className="mt-3 w-full py-2 rounded bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold"
-                >
-                  Adicionar
-                </button>
+                <p className="text-sm font-bold text-white mt-2">{formatarPreco(jogo.preco)}</p>
+                <button onClick={(e) => { e.stopPropagation(); adicionarAoCarrinho(jogo); }} className="mt-3 w-full py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold">Adicionar</button>
               </div>
             </article>
           ))}
         </div>
 
         {jogosFiltrados.length === 0 && (
-          <p className="text-zinc-400 mt-6">
-            Nenhum jogo encontrado. Tenta outro nome ou limpa o filtro.
-          </p>
+          <p className="text-zinc-400 mt-6">Nenhum jogo encontrado. Tenta outro nome ou limpa o filtro.</p>
         )}
 
-        {carrinho.length > 0 && (
-          <div className="mt-10 p-6 rounded bg-[#1b2838] border border-white/10">
-            <h3 className="font-bold text-white mb-3">Seu carrinho</h3>
+        {carrinhoAberto && (
+          <div className="fixed inset-0 z-[60] bg-black/60" onClick={() => setCarrinhoAberto(false)}>
+          <aside className="absolute right-0 top-0 h-full w-full max-w-md overflow-y-auto p-6 bg-[#14151a] border-l border-white/10 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-4"><h3 className="font-bold text-white text-lg">Seu carrinho ({carrinho.length})</h3><button onClick={() => setCarrinhoAberto(false)} className="text-zinc-400 hover:text-white text-xl" aria-label="Fechar carrinho">✕</button></div>
+            {carrinho.length === 0 && <p className="text-zinc-400 text-sm">Carrinho vazio. Adiciona um jogo do catálogo.</p>}
             {carrinho.map((jogo, indice) => (
-              <p
-                key={indice}
-                className="text-sm text-zinc-300 flex items-center justify-between py-1 gap-3"
-              >
+              <p key={indice} className="text-sm text-zinc-300 flex items-center justify-between py-1 gap-3">
                 <span>{jogo.nome}</span>
                 <span className="flex items-center gap-3">
                   {formatarPreco(jogo.preco)}
-                  <button
-                    onClick={() => removerDoCarrinho(indice)}
-                    className="text-zinc-400 hover:text-white"
-                    aria-label={`Remover ${jogo.nome}`}
-                  >
-                    ✕
-                  </button>
+                  <button onClick={() => removerDoCarrinho(indice)} className="text-zinc-400 hover:text-white" aria-label={`Remover ${jogo.nome}`}>✕</button>
                 </span>
               </p>
             ))}
             <p className="font-bold text-white flex justify-between border-t border-white/10 mt-3 pt-3">
               <span>Total</span>
-              <span className="text-violet-300">
-                {formatarPreco(totalCarrinho)}
-              </span>
+              <span className="text-white">{formatarPreco(totalFinal)}</span>
             </p>
+            <div className="flex gap-2 mt-4">
+              <input value={cupom} onChange={(e) => setCupom(e.target.value)} placeholder="Cupom (tenta LEVELGAMES10)" className="flex-1 px-3 py-2 rounded bg-[#101114] border border-white/10 text-white text-sm outline-none focus:border-emerald-400" />
+              <button onClick={aplicarCupom} className="px-4 py-2 rounded bg-white/10 hover:bg-white/20 text-white text-sm font-bold">Aplicar</button>
+            </div>
+            {cupomAplicado && <p className="text-sm text-emerald-300 mt-2">Cupom aplicado: 10% de desconto.</p>}
+            <button onClick={finalizarCompra} className="mt-4 w-full py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Finalizar compra simulada</button>
+          </aside>
+          </div>
+        )}
+
+        {compraFinalizada && (
+          <div className="mt-10 p-6 rounded bg-emerald-500/10 border border-emerald-400/30">
+            <h3 className="font-bold text-emerald-200">Compra simulada concluída</h3>
+            <p className="text-sm text-zinc-300 mt-2">Numa loja real, tua chave chegaria aqui e no e-mail. Nesta demonstração, nenhum pagamento foi feito.</p>
+            <button onClick={() => setCompraFinalizada(false)} className="mt-4 px-4 py-2 rounded bg-white/10 hover:bg-white/20 text-white text-sm font-bold">Continuar comprando</button>
           </div>
         )}
       </main>
 
-      <footer id="faq" className="border-t border-white/10 bg-[#12151c]">
+      {loginAberto && (
+        <div className="fixed inset-0 z-[70] bg-black/70 flex items-center justify-center p-4" onClick={() => setLoginAberto(false)}>
+          <div className="w-full max-w-sm rounded bg-[#14151a] border border-white/10 p-6" onClick={(e) => e.stopPropagation()}>
+            <div className="grid grid-cols-2 gap-2 mb-4">
+              <button onClick={() => setModoLogin("entrar")} className={`py-2 rounded font-bold text-sm ${modoLogin === "entrar" ? "bg-emerald-500 text-zinc-950" : "bg-white/10 text-zinc-300"}`}>Entrar</button>
+              <button onClick={() => setModoLogin("criar")} className={`py-2 rounded font-bold text-sm ${modoLogin === "criar" ? "bg-emerald-500 text-zinc-950" : "bg-white/10 text-zinc-300"}`}>Criar conta</button>
+            </div>
+            <h3 className="text-xl font-bold text-white">{modoLogin === "entrar" ? "Entrar na LevelGames" : "Criar tua conta"}</h3>
+            <p className="text-sm text-zinc-400 mt-1">Conta de demonstração, nada é enviado.</p>
+            <input value={nomeLogin} onChange={(e) => setNomeLogin(e.target.value)} placeholder="Seu nome de jogador" className="mt-4 w-full px-3 py-2.5 rounded bg-[#101114] border border-white/10 text-white outline-none focus:border-emerald-400" />
+            {modoLogin === "criar" && <input type="email" placeholder="E-mail" className="mt-3 w-full px-3 py-2.5 rounded bg-[#101114] border border-white/10 text-white outline-none focus:border-emerald-400" />}
+            <input type="password" placeholder={modoLogin === "entrar" ? "Senha (qualquer uma)" : "Cria uma senha"} className="mt-3 w-full px-3 py-2.5 rounded bg-[#101114] border border-white/10 text-white outline-none focus:border-emerald-400" />
+            <button onClick={entrar} className="mt-4 w-full py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">{modoLogin === "entrar" ? "Entrar" : "Criar conta e entrar"}</button>
+          </div>
+        </div>
+      )}
+      {jogoDetalhe && (
+        <div className="fixed inset-0 z-[70] bg-black/70 flex items-center justify-center p-4" onClick={() => setJogoDetalhe(null)}>
+          <div className="w-full max-w-lg rounded bg-[#14151a] border border-white/10 p-6 grid grid-cols-[140px_1fr] gap-5" onClick={(e) => e.stopPropagation()}>
+            {jogoDetalhe.capa ? <img src={jogoDetalhe.capa} alt={jogoDetalhe.nome} className="aspect-[3/4] w-full object-cover rounded" /> : <div className="aspect-[3/4] rounded bg-gradient-to-b from-zinc-700/70 to-[#17181d] flex items-center justify-center p-3 text-center font-bold text-white">{jogoDetalhe.nome}</div>}
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-white">{jogoDetalhe.estudio}</p>
+              <h3 className="text-2xl font-bold text-white mt-1">{jogoDetalhe.nome}</h3>
+              <p className="text-sm text-zinc-300 mt-3">Chave digital de demonstração. Numa loja real, a entrega seria imediata após a confirmação.</p>
+              <p className="text-xl font-bold text-white mt-4">{formatarPreco(jogoDetalhe.preco)}</p>
+              <button onClick={() => { adicionarAoCarrinho(jogoDetalhe); setJogoDetalhe(null); }} className="mt-4 w-full py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Adicionar ao carrinho</button>
+              <button onClick={() => setJogoDetalhe(null)} className="mt-2 w-full py-2 rounded bg-white/10 hover:bg-white/20 text-white text-sm font-bold">Voltar</button>
+            </div>
+          </div>
+        </div>
+      )}
+      <section className="max-w-[1400px] mx-auto px-6 py-12">
+        <h2 className="text-2xl font-bold text-white">Ofertas ao vivo <span className="text-zinc-400 text-base">({ofertasVivas.length} jogos via API)</span></h2>
+        <p className="text-sm text-zinc-400 mt-1">Catálogo colossal puxado em tempo real, sem digitar jogo por jogo.</p>
+        {carregandoOfertas && <p className="text-zinc-400 mt-6">Carregando ofertas...</p>}
+        {!carregandoOfertas && ofertasVivas.length === 0 && <p className="text-zinc-400 mt-6">A API não respondeu agora. O catálogo principal continua funcionando.</p>}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 mt-6">
+          {ofertasVivas.slice(0, paginasOfertas * 60).map((oferta) => (
+            <article key={oferta.dealID} className="bg-[#17181d] rounded-2xl overflow-hidden hover:ring-1 hover:ring-emerald-400/50 transition">
+              <img src={`https://cdn.akamai.steamstatic.com/steam/apps/${oferta.steamAppID}/library_600x900.jpg`} alt={oferta.title} loading="lazy" className="aspect-[2/3] w-full object-contain bg-[#121317]" onError={(e) => { if (!e.currentTarget.dataset.fallback) { e.currentTarget.dataset.fallback = "1"; e.currentTarget.src = `https://cdn.akamai.steamstatic.com/steam/apps/${oferta.steamAppID}/header.jpg`; } else if (e.currentTarget.dataset.fallback === "1") { e.currentTarget.dataset.fallback = "2"; e.currentTarget.src = oferta.thumb; } }} />
+              <div className="p-3">
+                <p className="text-sm font-semibold text-white leading-snug">{oferta.title}</p>
+                <p className="text-xs text-zinc-400 mt-0.5">-{Math.round(Number(oferta.savings))}% hoje</p>
+                <p className="text-sm font-bold text-white mt-2">{formatarPreco(Number(oferta.salePrice) * 5)} <span className="text-zinc-500 font-normal">· US$ {oferta.salePrice}</span></p>
+                <button onClick={() => adicionarAoCarrinho({ id: oferta.dealID, nome: oferta.title, estudio: "Oferta ao vivo", preco: Number(oferta.salePrice) * 5, capa: `https://cdn.akamai.steamstatic.com/steam/apps/${oferta.steamAppID}/library_600x900.jpg` })} className="mt-3 w-full py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold">Adicionar</button>
+              </div>
+            </article>
+          ))}
+        </div>
+        {paginasOfertas * 60 < ofertasVivas.length && <button onClick={() => setPaginasOfertas(paginasOfertas + 1)} className="mt-8 mx-auto block px-8 py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Carregar mais 60 jogos</button>}
+      </section>
+      <section className="border-t border-white/10 bg-[#121317]"><div className="max-w-[1400px] mx-auto px-6 py-8 grid sm:grid-cols-3 gap-6 text-sm"><div><p className="font-bold text-white">Entrega imediata</p><p className="text-zinc-400 mt-1">Chave liberada na tela após a compra simulada.</p></div><div><p className="font-bold text-white">Compra segura</p><p className="text-zinc-400 mt-1">Nenhum dado real é enviado ou armazenado.</p></div><div><p className="font-bold text-white">Suporte em português</p><p className="text-zinc-400 mt-1">Atendimento pensado para jogadores do Brasil.</p></div></div></section>
+      </>)}
+      {paginaAjuda && (<div className="fixed bottom-5 right-5 z-[80]">
+        {chatAberto && (
+          <div className="mb-3 w-[320px] max-w-[calc(100vw-40px)] rounded-2xl border border-white/10 bg-[#14151a]/90 backdrop-blur-xl shadow-2xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between"><p className="font-bold text-white text-sm">Suporte LevelGames</p><button onClick={() => setChatAberto(false)} className="text-zinc-400 hover:text-white" aria-label="Fechar chat">✕</button></div>
+            <div className="h-64 overflow-y-auto p-3 space-y-2">{mensagensChat.map((m, i) => (<p key={i} className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${m.de === "voce" ? "ml-auto bg-emerald-500 text-zinc-950" : "bg-white/10 text-zinc-200"}`}>{m.texto}</p>))}</div>
+            <div className="flex gap-2 p-3 border-t border-white/10"><input value={textoChat} onChange={(e) => setTextoChat(e.target.value)} onKeyDown={(e) => e.key === "Enter" && enviarChat()} placeholder="Escreve tua dúvida..." className="flex-1 px-3 py-2 rounded bg-[#101114] border border-white/10 text-white text-sm outline-none focus:border-emerald-400" /><button onClick={enviarChat} className="px-4 py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold">Enviar</button></div>
+          </div>
+        )}
+        <button onClick={() => setChatAberto(!chatAberto)} className="ml-auto block px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold shadow-lg shadow-black/40">Suporte</button>
+      </div>)}
+      <footer className="border-t border-white/10 bg-[#0c0d10]">
         <div className="max-w-[1400px] mx-auto px-6 py-10 grid md:grid-cols-3 gap-8 text-sm">
           <div>
             <p className="font-bold text-white">LevelGames</p>
-            <p className="text-zinc-400 mt-2">
-              Loja conceito de jogos digitais. Projeto de portfólio, sem vendas
-              reais.
-            </p>
+            <p className="text-zinc-400 mt-2">Loja conceito de jogos digitais. Projeto de portfólio, sem vendas reais.</p>
           </div>
           <div>
             <p className="font-bold text-white">Como funciona</p>
-            <p className="text-zinc-400 mt-2">
-              Escolha o jogo, finalize a compra simulada e receba a chave na
-              tela.
-            </p>
+            <p className="text-zinc-400 mt-2">Escolha o jogo, finalize a compra simulada e receba a chave na tela.</p>
           </div>
           <div>
             <p className="font-bold text-white">Suporte</p>
-            <p className="text-zinc-400 mt-2">
-              Dúvidas frequentes e atendimento em breve.
-            </p>
+            <p className="text-zinc-400 mt-2">Dúvidas frequentes e atendimento em breve.</p>
           </div>
         </div>
+      <div className="border-t border-white/10 px-6 py-4 text-center text-xs text-zinc-500">© 2026 LevelGames. Todos os direitos reservados. Loja conceito de portfólio, sem vendas reais.</div>
       </footer>
     </div>
   );
