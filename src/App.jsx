@@ -102,6 +102,12 @@ export default function App() {
   const [cupom, setCupom] = useState("");
   const [cupomAplicado, setCupomAplicado] = useState(false);
   const [compraFinalizada, setCompraFinalizada] = useState(false);
+  const [etapaCarrinho, setEtapaCarrinho] = useState("itens");
+  const [pagamento, setPagamento] = useState("cartao");
+  const [dadosCompra, setDadosCompra] = useState({ nome: "", email: "", cpf: "", numeroCartao: "", validade: "", cvv: "", nomeCartao: "" });
+  const [erroCompra, setErroCompra] = useState("");
+  function atualizarDados(campo, valor) { setDadosCompra({ ...dadosCompra, [campo]: valor }); }
+  function validarCompra() { if (!dadosCompra.nome.trim() || !dadosCompra.email.includes("@")) return "Preenche nome e um e-mail válido."; if (pagamento === "cartao" && (dadosCompra.numeroCartao.replace(/\D/g, "").length < 16 || !dadosCompra.validade.trim() || dadosCompra.cvv.length < 3)) return "Confere número, validade e CVV do cartão de teste."; return ""; }
   const desconto = cupomAplicado ? totalCarrinho * 0.1 : 0;
   const totalFinal = totalCarrinho - desconto;
 
@@ -110,7 +116,8 @@ export default function App() {
   }
 
   function finalizarCompra() {
-    setCompraFinalizada(true);
+    const erro = validarCompra(); if (erro) { setErroCompra(erro); return; } setErroCompra("");
+    setCompraFinalizada(true); setEtapaCarrinho("itens");
     setCarrinhoAberto(false);
     setCarrinho([]);
     setCupom("");
@@ -128,7 +135,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#101114] text-zinc-200">
-      <div className="bg-[#17181d] border-b border-white/10 text-white text-center text-xs font-bold py-2 px-4">Loja conceito de portfólio · compra simulada, sem pagamento real</div>
       <header className="sticky top-3 z-50 mx-3 md:mx-6 rounded-2xl border border-white/10 bg-white/[0.04] shadow-lg shadow-black/30 backdrop-blur-xl">
         <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-2 flex items-center gap-2 sm:gap-5">
           <button onClick={() => setPaginaAjuda(false)} className="flex items-center gap-2 font-bold text-lg text-white">
@@ -252,7 +258,33 @@ export default function App() {
               <button onClick={aplicarCupom} className="px-4 py-2 rounded bg-white/10 hover:bg-white/20 text-white text-sm font-bold">Aplicar</button>
             </div>
             {cupomAplicado && <p className="text-sm text-emerald-300 mt-2">Cupom aplicado: 10% de desconto.</p>}
-            <button onClick={finalizarCompra} className="mt-4 w-full py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Finalizar compra simulada</button>
+            {etapaCarrinho === "itens" ? (
+              <button onClick={() => carrinho.length && setEtapaCarrinho("dados")} className="mt-4 w-full py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold disabled:opacity-50" disabled={!carrinho.length}>Continuar para pagamento</button>
+            ) : (
+              <div className="mt-5 space-y-3">
+                <p className="font-bold text-white">Teus dados</p>
+                <input value={dadosCompra.nome} onChange={(e) => atualizarDados("nome", e.target.value)} placeholder="Nome completo" className="w-full px-3 py-2.5 rounded bg-[#101114] border border-white/10 text-white text-sm outline-none focus:border-emerald-400" />
+                <input value={dadosCompra.email} onChange={(e) => atualizarDados("email", e.target.value)} placeholder="E-mail para receber a chave" className="w-full px-3 py-2.5 rounded bg-[#101114] border border-white/10 text-white text-sm outline-none focus:border-emerald-400" />
+                <input value={dadosCompra.cpf} onChange={(e) => atualizarDados("cpf", e.target.value)} placeholder="CPF (opcional, não uses o real)" className="w-full px-3 py-2.5 rounded bg-[#101114] border border-white/10 text-white text-sm outline-none focus:border-emerald-400" />
+                <p className="font-bold text-white pt-2">Pagamento</p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button onClick={() => setPagamento("cartao")} className={`py-2.5 rounded font-bold text-sm ${pagamento === "cartao" ? "bg-emerald-500 text-zinc-950" : "bg-white/10 text-zinc-300"}`}>Cartão</button>
+                  <button onClick={() => setPagamento("pix")} className={`py-2.5 rounded font-bold text-sm ${pagamento === "pix" ? "bg-emerald-500 text-zinc-950" : "bg-white/10 text-zinc-300"}`}>Pix</button>
+                </div>
+                {pagamento === "cartao" ? (<>
+                  <input value={dadosCompra.numeroCartao} onChange={(e) => atualizarDados("numeroCartao", e.target.value)} placeholder="Número do cartão de teste" inputMode="numeric" className="w-full px-3 py-2.5 rounded bg-[#101114] border border-white/10 text-white text-sm outline-none focus:border-emerald-400" />
+                  <input value={dadosCompra.nomeCartao} onChange={(e) => atualizarDados("nomeCartao", e.target.value)} placeholder="Nome impresso no cartão" className="w-full px-3 py-2.5 rounded bg-[#101114] border border-white/10 text-white text-sm outline-none focus:border-emerald-400" />
+                  <div className="grid grid-cols-2 gap-2">
+                    <input value={dadosCompra.validade} onChange={(e) => atualizarDados("validade", e.target.value)} placeholder="Validade MM/AA" className="px-3 py-2.5 rounded bg-[#101114] border border-white/10 text-white text-sm outline-none focus:border-emerald-400" />
+                    <input value={dadosCompra.cvv} onChange={(e) => atualizarDados("cvv", e.target.value)} placeholder="CVV" inputMode="numeric" className="px-3 py-2.5 rounded bg-[#101114] border border-white/10 text-white text-sm outline-none focus:border-emerald-400" />
+                  </div>
+                  <p className="text-xs text-zinc-500">Usa cartão de teste, nunca o real. Nada é enviado.</p>
+                </>) : <p className="text-sm text-zinc-300 rounded bg-white/[0.04] border border-white/10 p-3">Pix simulado: ao finalizar, a chave aparece na tela. Nenhum código real é gerado.</p>}
+                {erroCompra && <p className="text-sm text-red-300">{erroCompra}</p>}
+                <button onClick={finalizarCompra} className="w-full py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Finalizar compra simulada · {formatarPreco(totalFinal)}</button>
+                <button onClick={() => setEtapaCarrinho("itens")} className="w-full py-2 rounded bg-white/10 hover:bg-white/20 text-white text-sm font-bold">Voltar aos itens</button>
+              </div>
+            )}
           </aside>
           </div>
         )}
