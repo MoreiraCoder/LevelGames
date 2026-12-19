@@ -70,6 +70,7 @@ export default function App() {
   const [textoChat, setTextoChat] = useState("");
   function enviarChat() { const pergunta = textoChat.trim(); if (!pergunta) return; const p = pergunta.toLowerCase(); const resposta = p.includes("cupom") ? "Usa LEVELGAMES10 no carrinho para 10% de desconto na simulação." : p.includes("chave") || p.includes("entrega") ? "Numa loja real a chave chegaria na tela e no e-mail. Aqui é demonstração." : p.includes("conta") || p.includes("login") ? "O login é só demonstração, nada é enviado." : p.includes("preço") || p.includes("preco") ? "Os preços do catálogo são de demonstração e as ofertas são convertidas para reais." : "Entendi. Nesta loja conceito a compra é simulada, sem pagamento real. Quer saber do cupom, da chave ou da conta?"; setMensagensChat([...mensagensChat, { de: "voce", texto: pergunta }, { de: "bot", texto: resposta }]); setTextoChat(""); }
   const [ofertasVivas, setOfertasVivas] = useState([]);
+  const [precosCatalogo, setPrecosCatalogo] = useState({});
   const [carregandoOfertas, setCarregandoOfertas] = useState(true);
   const [paginasOfertas, setPaginasOfertas] = useState(1);
   useEffect(() => {
@@ -83,6 +84,26 @@ export default function App() {
       .catch(() => setOfertasVivas(ofertasReserva))
       .finally(() => setCarregandoOfertas(false));
   }, []);
+  useEffect(() => {
+    const ids = [...new Set(jogos.map((jogo) => (jogo.capa.match(/apps\/(\d+)\//) || [])[1]).filter(Boolean))];
+    let cancelado = false;
+    (async () => {
+      for (let i = 0; i < ids.length; i += 6) {
+        const lote = ids.slice(i, i + 6);
+        const resultados = await Promise.all(lote.map((id) => fetch(`https://www.cheapshark.com/api/1.0/deals?storeID=1&steamAppID=${id}&pageSize=1`).then((r) => (r.ok ? r.json() : [])).catch(() => [])));
+        if (cancelado) return;
+        setPrecosCatalogo((atual) => {
+          const proximo = { ...atual };
+          resultados.forEach((lista, indice) => {
+            const oferta = Array.isArray(lista) ? lista[0] : null;
+            if (oferta && oferta.salePrice && Number(oferta.savings) > 0) proximo[lote[indice]] = { preco: Number(oferta.salePrice) * 5, desconto: Math.round(Number(oferta.savings) || 0) };
+          });
+          return proximo;
+        });
+      }
+    })();
+    return () => { cancelado = true; };
+  }, []);
   useEffect(() => { const t = setInterval(() => setDestaqueAtual((d) => (d + 1) % 5), 5000); return () => clearInterval(t); }, []);
   useEffect(() => { localStorage.setItem("levelgames-favoritos", JSON.stringify(favoritos)); }, [favoritos]);
   function alternarFavorito(id) { setFavoritos(favoritos.includes(id) ? favoritos.filter((f) => f !== id) : [...favoritos, id]); }
@@ -90,7 +111,7 @@ export default function App() {
   function sair() { setUsuario(""); localStorage.removeItem("levelgames-usuario"); }
 
   function adicionarAoCarrinho(jogo) {
-    setCarrinho([...carrinho, jogo]);
+    setCarrinho([...carrinho, { ...jogo, preco: precoAtualizado(jogo).preco }]);
     setCarrinhoAberto(true);
   }
 
@@ -124,6 +145,7 @@ export default function App() {
     setCupomAplicado(false);
   }
 
+  function precoAtualizado(jogo) { const appId = (jogo.capa.match(/apps\/(\d+)\//) || [])[1]; if (appId && precosCatalogo[appId]) return precosCatalogo[appId]; const oferta = appId && ofertasVivas.find((o) => String(o.steamAppID) === appId); return oferta ? { preco: Number(oferta.salePrice) * 5, desconto: Math.round(Number(oferta.savings)) } : { preco: jogo.preco, desconto: 0 }; }
   const jogosFiltrados = jogos.filter((jogo) => {
     const combinaBusca = jogo.nome.toLowerCase().includes(busca.toLowerCase());
     const combinaEstudio = estudioAtivo === "Todos" || jogo.estudio === estudioAtivo;
@@ -179,10 +201,10 @@ export default function App() {
           <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">Destaques da LevelGames</p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mt-3 max-w-2xl leading-tight">{destaque.nome}</h1>
           <p className="text-zinc-300 mt-4 max-w-md">{destaque.estudio} em destaque. {jogos.length} itens no catálogo, busca rápida e carrinho funcionando.</p>
-          <button onClick={() => adicionarAoCarrinho(destaque)} className="mt-6 w-full sm:w-auto px-6 py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Adicionar ao carrinho · {formatarPreco(destaque.preco)}</button>
-          <div className="mt-8 flex items-center gap-2 sm:gap-3 overflow-x-auto pb-2">
+          <button onClick={() => adicionarAoCarrinho(destaque)} className="mt-6 w-full sm:w-auto px-6 py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Adicionar ao carrinho · {formatarPreco(precoAtualizado(destaque).preco)}</button>
+          <div className="mt-6 flex items-center gap-2 sm:gap-3">
             <button onClick={() => setDestaqueAtual((destaqueAtual - 1 + destaques.length) % destaques.length)} className="w-10 h-10 rounded-full bg-white/10 hover:bg-emerald-500 hover:text-zinc-950 text-white font-bold" aria-label="Destaque anterior">‹</button>
-            <div className="flex gap-3">{destaques.map((jogo, i) => (<button key={jogo.id} onClick={() => setDestaqueAtual(i)} className={`overflow-hidden rounded-lg ring-2 transition hover:-translate-y-1 ${i === destaqueAtual ? "ring-emerald-400" : "ring-white/10 opacity-60 hover:opacity-100"}`} aria-label={`Ver ${jogo.nome}`}><img src={jogo.capa} alt="" className="h-24 w-[72px] sm:h-28 sm:w-[84px] object-contain bg-[#121317]" /></button>))}</div>
+            <div className="flex gap-2 sm:gap-3">{destaques.map((jogo, i) => (<button key={jogo.id} onClick={() => setDestaqueAtual(i)} className={`overflow-hidden rounded-lg ring-2 transition hover:-translate-y-1 ${i === destaqueAtual ? "ring-emerald-400" : "ring-white/10 opacity-60 hover:opacity-100"}`} aria-label={`Ver ${jogo.nome}`}><img src={jogo.capa} alt="" className="h-24 w-[72px] sm:h-28 sm:w-[84px] object-contain bg-[#121317]" /></button>))}</div>
             <button onClick={() => setDestaqueAtual((destaqueAtual + 1) % destaques.length)} className="w-10 h-10 rounded-full bg-white/10 hover:bg-emerald-500 hover:text-zinc-950 text-white font-bold" aria-label="Próximo destaque">›</button>
           </div>
         </div>
@@ -224,7 +246,7 @@ export default function App() {
               <div className="p-3">
                 <p className="text-sm font-semibold text-white leading-snug">{jogo.nome}</p>
                 <p className="text-xs text-zinc-400 mt-0.5">{jogo.estudio}</p>
-                <p className="text-sm font-bold text-white mt-2">{formatarPreco(jogo.preco)}</p>
+                <p className="text-sm font-bold text-white mt-2">{formatarPreco(precoAtualizado(jogo).preco)}{precoAtualizado(jogo).desconto > 0 && <span className="ml-2 rounded bg-emerald-500 px-1.5 py-0.5 text-xs font-bold text-zinc-950">-{precoAtualizado(jogo).desconto}%</span>}</p>
                 <button onClick={(e) => { e.stopPropagation(); adicionarAoCarrinho(jogo); }} className="mt-3 w-full py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold">Adicionar</button>
               </div>
             </article>
@@ -322,7 +344,7 @@ export default function App() {
               <p className="text-xs font-bold uppercase tracking-widest text-white">{jogoDetalhe.estudio}</p>
               <h3 className="text-2xl font-bold text-white mt-1">{jogoDetalhe.nome}</h3>
               <p className="text-sm text-zinc-300 mt-3">Chave digital de demonstração. Numa loja real, a entrega seria imediata após a confirmação.</p>
-              <p className="text-xl font-bold text-white mt-4">{formatarPreco(jogoDetalhe.preco)}</p>
+              <p className="text-xl font-bold text-white mt-4">{formatarPreco(precoAtualizado(jogoDetalhe).preco)}{precoAtualizado(jogoDetalhe).desconto > 0 && <span className="ml-2 rounded bg-emerald-500 px-1.5 py-0.5 text-xs font-bold text-zinc-950 align-middle">-{precoAtualizado(jogoDetalhe).desconto}%</span>}</p>
               <button onClick={() => { adicionarAoCarrinho(jogoDetalhe); setJogoDetalhe(null); }} className="mt-4 w-full py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Adicionar ao carrinho</button>
               <button onClick={() => setJogoDetalhe(null)} className="mt-2 w-full py-2 rounded bg-white/10 hover:bg-white/20 text-white text-sm font-bold">Voltar</button>
             </div>
@@ -341,7 +363,7 @@ export default function App() {
               <div className="p-3">
                 <p className="text-sm font-semibold text-white leading-snug">{oferta.title}</p>
                 <p className="text-xs text-zinc-400 mt-0.5">-{Math.round(Number(oferta.savings))}% hoje</p>
-                <p className="text-sm font-bold text-white mt-2">{formatarPreco(Number(oferta.salePrice) * 5)} <span className="text-zinc-500 font-normal">· US$ {oferta.salePrice}</span></p>
+                <p className="text-sm font-bold text-white mt-2">{formatarPreco(Number(oferta.salePrice) * 5)}</p>
                 <button onClick={() => adicionarAoCarrinho({ id: oferta.dealID, nome: oferta.title, estudio: "Oferta ao vivo", preco: Number(oferta.salePrice) * 5, capa: `https://cdn.akamai.steamstatic.com/steam/apps/${oferta.steamAppID}/library_600x900.jpg` })} className="mt-3 w-full py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold">Adicionar</button>
               </div>
             </article>
